@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+    <title>Bookings | Smartdigi - Admin & Dashboard Template</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+    <meta content="Themesdesign" name="author" />
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/logo 1.png">
+
+    <!-- DataTables -->
+    <link href="assets/libs/datatables.net-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/libs/datatables.net-buttons-bs4/css/buttons.bootstrap4.min.css" rel="stylesheet"
+        type="text/css" />
+
+    <!-- Responsive datatable examples -->
+    <link href="assets/libs/datatables.net-responsive-bs4/css/responsive.bootstrap4.min.css" rel="stylesheet"
+        type="text/css" />
+
+    <!-- Bootstrap Css -->
+    <link href="assets/css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+    <!-- Icons Css -->
+    <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <!-- App Css-->
+    <link href="assets/css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
+
+    <style>
+        td.actions {
+            padding: 0;
+        }
+
+        td.actions .btn {
+            margin-right: 1px;
+        }
+
+        #datatable {
+            border-collapse: collapse;
+            border-spacing: 0;
+            width: 100%;
+        }
+
+        #datatable th,
+        #datatable td {
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        #datatable th {
+            line-height: [height of the cell]px;
+        }
+
+        @keyframes blink-animation {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .blink {
+            animation: blink-animation 1s infinite;
+        }
+
+        .search-container {
+            position: absolute;
+            top: 15px;
+
+            text-align: right;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-container input[type="text"] {
+            padding: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .search-container button {
+            padding: 5px 10px;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            margin-left: 5px;
+            cursor: pointer;
+        }
+
+        .search-container button:hover {
+            background-color: #45a049;
+        }
+
+        .pagination-container {
+            position: absolute;
+            bottom: 4px;
+            right: 10px;
+            text-align: right;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+        }
+
+        .pagination .page-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            margin: 0 5px;
+            background-color: #0bb197;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+
+        .pagination .page-link:hover {
+            background-color: #ccc;
+        }
+    </style>
+
+</head>
+
+<body data-sidebar="dark">
+
+    <!-- <body data-layout="horizontal" data-topbar="dark"> -->
+
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+        <header id="page-topbar">
+            <div class="navbar-header">
+                <div class="d-flex">
+                    <!-- LOGO -->
+                    <div class="navbar-brand-box text-center">
+                        <a href="index.html" class="logo logo-dark">
+                            <span class="logo-sm">
+                                <img src="assets/images/logo 1.png" alt="logo-sm-dark" height="22">
+                            </span>
+                            <span class="logo-lg">
+                                <img src="assets/images/logo 1.png" alt="logo-dark" height="24">
+                            </span>
+                        </a>
+
+                        <a href="index.html" class="logo logo-light">
+                            <span class="logo-sm">
+                                <img src="assets/images/logo 1.png" alt="logo-sm-light" height="22">
+                            </span>
+                            <span class="logo-lg">
+                                <img src="assets/images/logo 1.png" alt="logo-light" height="24">
+                            </span>
+                        </a>
+                    </div>
+                    <button type="button" class="btn btn-sm px-3 font-size-24 header-item waves-effect"
+                        id="vertical-menu-btn">
+                        <i class="ri-menu-2-line align-middle"></i>
+                    </button>
+                </div>
+
+                <div class="d-flex">
+                    <div class="dropdown d-none d-lg-inline-block ms-1">
+                        <button type="button" class="btn header-item noti-icon waves-effect" data-toggle="fullscreen">
+                            <i class="ri-fullscreen-line"></i>
+                        </button>
+                    </div>
+                    <div class="dropdown d-inline-block user-dropdown">
+                        <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
+                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img class="rounded-circle header-profile-user" src="assets/images/PngItem_203432.png"
+                                alt="Header Avatar">
+                            <span class="d-none d-xl-inline-block ms-1" id="username"></span>
+                            <i class="mdi mdi-chevron-down d-none d-xl-inline-block"></i>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <a class="dropdown-item text-danger" href="#"><i
+                                    class="ri-shut-down-line align-middle me-1 text-danger"></i> Logout</a>
+                        </div>
+                    </div>
+
+                    <div class="dropdown d-inline-block">
+                        <button type="button" class="btn header-item noti-icon right-bar-toggle waves-effect">
+                            <i class="mdi mdi-cog"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- ========== Left Sidebar Start ========== -->
+        <div class="vertical-menu">
+
+            <div data-simplebar class="h-100">
+
+                <!--- Sidemenu -->
+                <div id="sidebar-menu">
+                    <!-- Left Menu Start -->
+                    <ul class="metismenu list-unstyled" id="side-menu">
+                        <li class="menu-title">Menu</li>
+
+                        <li>
+                            <a href="index.html" class="waves-effect">
+                                <i class="mdi mdi-home-variant-outline"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#" class="has-arrow waves-effect">
+                                <i class="fas fa-hotel"></i>
+                                <span>Bookings</span>
+                            </a>
+                            <ul class="sub-menu" aria-expanded="false">
+                                <li><a href="booking2_post.html">Booking Details</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Sidebar -->
+            </div>
+        </div>
+        <!-- Left Sidebar End -->
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+
+            <div class="page-content">
+                <div class="container-fluid">
+
+                    <!-- start page title -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                                <h4 class="mb-sm-0">Booking Table</h4>
+                                <a href="booking_post2.html">
+                                    <button class="btn btn-primary" id="add-site-btn">
+                                        <span class="blink">New Booking</span>
+                                    </button>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- end page title -->
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <!-- <div class="search-container"><b style="font-size: 18px;">Search:&nbsp;</b>
+                                        <input type="text" id="searchInput" placeholder="Search by Bookings">
+                                    </div></br></br> -->
+                                    <!-- <table id="tableContainer" class="table table-bordered dt-responsive nowrap"
+                                        style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                                        <thead>
+                                            <tr>
+                                                <th style="text-align: center;">Booking Id</th>
+                                                <th style="text-align: center;">User Id</th>
+                                                <th style="text-align: center;">Meeting Room Id</th>
+                                                <th style="text-align: center;">Start time</th>
+                                                <th style="text-align: center;">End time</th>
+                                                <th style="text-align: center;">Notes</th>
+                                                <th style="text-align: center;">Status</th>
+                                                
+                                                <th style="text-align: center; line-height: [height of the cell]px;">
+                                                    Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="bookingTableBody">
+                                        </tbody>
+                                    </table> -->
+
+                                    <div id="bookingDetailsContainer"></div>
+
+
+                                    <!-- Pagination -->
+                                    <!-- <div id="pagination" class="pagination-container"> -->
+
+                                    <!-- Add more buttons for additional pages -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> <!-- end row -->
+            </div> <!-- container-fluid -->
+        </div>
+        <!-- End Page-content -->
+
+        <footer class="footer">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <script>document.write(new Date().getFullYear())</script> © SmartDigiBuild
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="text-sm-end d-none d-sm-block">
+                            Developed <i class="mdi mdi-heart text-danger"></i> by FourCorners Technologies Pvt Ltd
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <!-- end main content-->
+    </div>
+    <!-- END layout-wrapper -->
+
+    <!-- Right Sidebar -->
+    <div class="right-bar">
+        <div data-simplebar class="h-100">
+            <div class="rightbar-title d-flex align-items-center px-3 py-4">
+                <h5 class="m-0 me-2">Settings</h5>
+                <a href="javascript:void(0);" class="right-bar-toggle ms-auto">
+                    <i class="mdi mdi-close noti-icon"></i>
+                </a>
+            </div>
+
+            <!-- Settings -->
+            <hr class="mt-0" />
+            <h6 class="text-center mb-0">Choose Layouts</h6>
+
+            <div class="p-4">
+                <div class="mb-2">
+                    <img src="assets/images/layouts/layout-1.png" class="img-thumbnail" alt="layout-1">
+                </div>
+
+                <div class="form-check form-switch mb-3">
+                    <input class="form-check-input theme-choice" type="checkbox" id="light-mode-switch" checked>
+                    <label class="form-check-label" for="light-mode-switch">Light Mode</label>
+                </div>
+
+                <div class="mb-2">
+                    <img src="assets/images/layouts/layout-2.png" class="img-thumbnail" alt="layout-2">
+                </div>
+                <div class="form-check form-switch mb-3">
+                    <input class="form-check-input theme-choice" type="checkbox" id="dark-mode-switch"
+                        data-bsStyle="assets/css/bootstrap-dark.min.css" data-appStyle="assets/css/app-dark.min.css">
+                    <label class="form-check-label" for="dark-mode-switch">Dark Mode</label>
+                </div>
+            </div>
+        </div> <!-- end slimscroll-menu-->
+    </div>
+    <!-- /Right-bar -->
+
+    <!-- Right bar overlay-->
+    <div class="rightbar-overlay"></div>
+
+    <!-- JAVASCRIPT -->
+    <script src="assets/libs/jquery/jquery.min.js"></script>
+    <script src="assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/libs/metismenu/metisMenu.min.js"></script>
+    <script src="assets/libs/simplebar/simplebar.min.js"></script>
+    <script src="assets/libs/node-waves/waves.min.js"></script>
+
+    <!-- Required datatable js -->
+    <script src="assets/libs/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="assets/libs/datatables.net-bs4/js/dataTables.bootstrap4.min.js"></script>
+    <!-- Buttons examples -->
+    <script src="assets/libs/datatables.net-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="assets/libs/datatables.net-buttons-bs4/js/buttons.bootstrap4.min.js"></script>
+    <script src="assets/libs/jszip/jszip.min.js"></script>
+    <script src="assets/libs/pdfmake/build/pdfmake.min.js"></script>
+    <script src="assets/libs/pdfmake/build/vfs_fonts.js"></script>
+    <script src="assets/libs/datatables.net-buttons/js/buttons.html5.min.js"></script>
+    <script src="assets/libs/datatables.net-buttons/js/buttons.print.min.js"></script>
+    <script src="assets/libs/datatables.net-buttons/js/buttons.colVis.min.js"></script>
+    <!-- Responsive examples -->
+    <script src="assets/libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="assets/libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js"></script>
+
+    <!-- Datatable init js -->
+    <script src="assets/js/pages/datatables.init.js"></script>
+
+    <script src="assets/js/app.js"></script>
+
+    <!-- <script>
+        // Delete booking
+        function deleteBooking(bookingId) {
+            // Send an AJAX request to delete the booking with the specified ID
+            $.ajax({
+                url: '/bookings/' + bookingId,
+                type: 'DELETE',
+                success: function (response) {
+                    // Handle success response
+                    console.log('Booking deleted with ID: ' + bookingId);
+                    // Reload the page to show the remaining data
+                    location.reload();
+                },
+                error: function (xhr,textStatus,errorThrown) {
+                    // Handle error response
+                    console.log(xhr.responseText);
+                }
+            });
+        }
+
+        $(document).ready(function () {
+            // Load booking table
+            function loadBookingTable() {
+                $.ajax({
+                    url: '/bookings/',
+                    type: 'GET',
+                    success: function (response) {
+                        // Handle success response
+                        renderTable(response);
+                    },
+                    error: function (xhr,textStatus,errorThrown) {
+                        // Handle error response
+                        console.log(xhr.responseText);
+                    }
+                });
+            }
+
+            // Render the table with bookings
+            function renderTable(bookings) {
+                var tableBody = $('#bookingTableBody');
+                tableBody.empty();
+
+                bookings.forEach(function (booking) {
+                    // Generate table rows
+                    var row = '<tr style="text-align: center;">';
+
+                    if (booking.user != null) {
+                        userName = booking.user.first_name + " " + booking.user.last_name;
+                    }
+
+                    var meetingName = "";
+                    if (booking.meeting_room != null) {
+                        meetingName = booking.meeting_room.name;
+                    }
+                    row += '<td>' + booking.id + '</td>';
+                    row += '<td>' + userName + '</td>';
+                    row += '<td>' + meetingName + '</td>';
+                    row += '<td>' + booking.start_time + '</td>';
+                    row += '<td>' + booking.end_time + '</td>';
+                    row += '<td>' + booking.notes + '</td>';
+                    // Apply background and text colors for the "status" field
+                    var statusBackgroundColor = '';
+                    var statusTextColor = '';
+                    var statusTextFontWeight = 'normal';
+
+                    switch (booking.status) {
+                        case 'success':
+                            statusBackgroundColor = '#b7e1cd'; // Light green background for success
+                            statusTextColor = '#1f5c2d'; // Dark green text color for success
+                            statusTextFontWeight = 'bold'; // Bold text for success
+                            break;
+                        case 'canceled':
+                            statusBackgroundColor = '#ffd7d7'; // Light red background for canceled
+                            statusTextColor = '#ac0808'; // Dark red text color for canceled
+                            statusTextFontWeight = 'bold'; // Bold text for canceled
+                            break;
+                        case 'past':
+                            statusBackgroundColor = 'lightgray'; // Light gray background for past
+                            statusTextColor = '#555555'; // Dark gray text color for past
+                            statusTextFontWeight = 'bold'; // Bold text for past
+                            break;
+                        default:
+                            // Default background and text colors for other statuses
+                            break;
+                    }
+
+                    row += '<td style="text-align: center;"><span style="background-color: ' + statusBackgroundColor + '; color: ' + statusTextColor + '; font-weight: ' + statusTextFontWeight + ';">' + booking.status + '</span></td>';
+
+                    row += '<td style="text-align: center;">';
+                    row +=
+                        '<button onclick="window.location.href=\'booking_update2.html?id=' +
+                        booking.id +
+                        '\'" class="btn btn-outline-success btn-sm">Edit</button>';
+                    row +=
+                        '<button onclick="deleteBooking(' +
+                        booking.id +
+                        ')" class="btn btn-outline-danger btn-sm" style="margin-left: 5px;">Delete</button>';
+                    row += '</td>';
+                    row += '</tr>';
+
+                    tableBody.append(row);
+                });
+            }
+
+            // Load booking table on page load
+            loadBookingTable();
+        }); -->
+
+
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            // Parse the URL parameters to retrieve the inserted information
+            var urlParams = new URLSearchParams(window.location.search);
+            var userId = urlParams.get("user_id");
+            var meetingRoomId = urlParams.get("meeting_room_id");
+            var startTime = urlParams.get("start_time");
+            var endTime = urlParams.get("end_time");
+            var notes = urlParams.get("notes");
+            var status = urlParams.get("status");
+    
+            // Construct the message with the inserted information
+            var message = 'Booking created successfully:\n\n';
+            message += 'User ID: ' + userId + '\n';
+            message += 'Meeting Room ID: ' + meetingRoomId + '\n';
+            message += 'Start Time: ' + startTime + '\n';
+            message += 'End Time: ' + endTime + '\n';
+            message += 'Notes: ' + notes + '\n';
+            message += 'Status: ' + status;
+    
+            displayPopup(message, 'success');
+    
+            function displayPopup(message, type) {
+                var popup = document.createElement('div');
+                popup.className = 'popup ' + type;
+                popup.textContent = message;
+                document.body.appendChild(popup);
+    
+                // // Remove the popup after 3 seconds
+                // setTimeout(function () {
+                //     document.body.removeChild(popup);
+                // }, 3000);
+            }
+        });
+    </script>
+    
+</body>
+
+</html>

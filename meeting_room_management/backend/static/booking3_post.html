@@ -1,0 +1,56 @@
+<div class="dropdown d-inline-block user-dropdown">
+    <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
+        data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        <img class="rounded-circle header-profile-user" src="assets/images/PngItem_203432.png"
+            alt="Header Avatar">
+        <span class="d-none d-xl-inline-block ms-1" id="username"></span>
+        <i class="mdi mdi-chevron-down d-none d-xl-inline-block"></i>
+    </button>
+    <div class="dropdown-menu dropdown-menu-end">
+        <a class="dropdown-item text-danger" href="#" id="logoutBtn">
+            <i class="ri-shut-down-line align-middle me-1 text-danger"></i> Logout
+        </a>
+    </div>
+</div>
+
+
+
+
+<script>
+    document.getElementById('logoutBtn').addEventListener('click',function (event) {
+        event.preventDefault(); // Prevent the default link behavior
+
+        // Perform logout actions here
+        logoutUser();
+    });
+
+    function logoutUser() {
+        var urlParams = new URLSearchParams(window.location.search);
+        var accessToken = urlParams.get('response');
+
+        $.ajax({
+            url: '/users/logout',
+            type: 'POST',
+            headers: {
+                'Authorization': 'Bearer ' + accessToken
+            },
+            success: function (response) {
+                console.log('Logout successful');
+                // Redirect to the login page or any other appropriate page
+
+                // Clear browser history
+                preventBack();
+                window.location.href = 'Login.html';
+            },
+            error: function (xhr,textStatus,errorThrown) {
+                console.log('Error during logout');
+                // Redirect to the login page or any other appropriate page
+                // window.location.href = 'login.html';
+            }
+        });
+    }
+
+    function preventBack() { window.history.forward(); }
+    setTimeout("preventBack()",0);
+    window.onunload = function () { null };
+</script>

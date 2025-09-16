@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+    <title>Floors | Smartdigi - Admin & Dashboard Template</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+    <meta content="Themesdesign" name="author" />
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/logo 1.png">
+
+    <!-- Bootstrap Css -->
+    <link href="assets/css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+    <!-- Icons Css -->
+    <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <!-- App Css-->
+    <link href="assets/css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
+
+    <link rel="stylesheet" href="path/to/jquery.timepicker.min.css">
+
+    <div class="col-xl-6">
+        <div class="card">
+            <!-- Existing card code -->
+        </div>
+    </div>
+
+    <style>
+        .btn-dark.btn-hover:hover {
+            background-color: #343a40;
+            border-color: #343a40;
+        }
+    </style>
+
+</head>
+
+<body data-sidebar="dark">
+    <!-- <body data-layout="horizontal" data-topbar="dark"> -->
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+        <header id="page-topbar">
+            <div class="navbar-header">
+                <div class="d-flex">
+                    <!-- LOGO -->
+                    <div class="navbar-brand-box text-center">
+                        <a href="index.html" class="logo logo-dark">
+                            <span class="logo-sm">
+                                <img src="assets/images/logo 1.png" alt="logo-sm-dark" height="22">
+                            </span>
+                            <span class="logo-lg">
+                                <img src="assets/images/logo 1.png" alt="logo-dark" height="24">
+                            </span>
+                        </a>
+
+                        <a href="index.html" class="logo logo-light">
+                            <span class="logo-sm">
+                                <img src="assets/images/logo 1.png" alt="logo-sm-light" height="22">
+                            </span>
+                            <span class="logo-lg">
+                                <img src="assets/images/logo 1.png" alt="logo-light" height="24">
+                            </span>
+                        </a>
+                    </div>
+
+                    <button type="button" class="btn btn-sm px-3 font-size-24 header-item waves-effect"
+                        id="vertical-menu-btn">
+                        <i class="ri-menu-2-line align-middle"></i>
+                    </button>
+                </div>
+
+                <div class="d-flex">
+                    <div class="dropdown d-none d-lg-inline-block ms-1">
+                        <button type="button" class="btn header-item noti-icon waves-effect" data-toggle="fullscreen">
+                            <i class="ri-fullscreen-line"></i>
+                        </button>
+                    </div>
+
+                    <div class="dropdown d-inline-block user-dropdown">
+                        <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
+                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img class="rounded-circle header-profile-user" src="assets/images/users/avatar-2.jpg"
+                                alt="Header Avatar">
+                            <span class="d-none d-xl-inline-block ms-1">Kevin</span>
+                            <i class="mdi mdi-chevron-down d-none d-xl-inline-block"></i>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <!-- item-->
+                            <a class="dropdown-item" href="#"><i class="ri-user-line align-middle me-1"></i> Profile</a>
+                            <a class="dropdown-item" href="#"><i class="ri-wallet-2-line align-middle me-1"></i> My
+                                Wallet</a>
+                            <a class="dropdown-item d-block" href="#"><span
+                                    class="badge bg-success float-end mt-1">11</span><i
+                                    class="ri-settings-2-line align-middle me-1"></i> Settings</a>
+                            <a class="dropdown-item" href="#"><i class="ri-lock-unlock-line align-middle me-1"></i> Lock
+                                screen</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item text-danger" href="#"><i
+                                    class="ri-shut-down-line align-middle me-1 text-danger"></i> Logout</a>
+                        </div>
+                    </div>
+
+                    <div class="dropdown d-inline-block">
+                        <button type="button" class="btn header-item noti-icon right-bar-toggle waves-effect">
+                            <i class="mdi mdi-cog"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ========== Left Sidebar Start ========== -->
+        <div class="vertical-menu">
+
+            <div data-simplebar class="h-100">
+
+                <!--- Sidemenu -->
+                <div id="sidebar-menu">
+                    <!-- Left Menu Start -->
+                    <ul class="metismenu list-unstyled" id="side-menu">
+                        <li class="menu-title">Menu</li>
+
+                        <li>
+                            <a href="index.html" class="waves-effect">
+                                <i class="mdi mdi-home-variant-outline"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#" class="has-arrow waves-effect">
+                                <i class="fas fa-layer-group"></i>
+                                <span>Floors</span>
+                            </a>
+                            <ul class="sub-menu" aria-expanded="false">
+                                <li><a href="floor_get.html">Floor Deatils</a></li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <a href="#" class="has-arrow waves-effect">
+                                <i class="fas fa-hotel"></i>
+                                <span>Bookings</span>
+                            </a>
+                            <ul class="sub-menu" aria-expanded="false">
+                                <li><a href="booking_get.html">Booking Details</a></li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <a href="#" class="has-arrow waves-effect">
+                                <i class="fas fa-door-closed"></i>
+                                <span>Meeting Room</span>
+                            </a>
+                            <ul class="sub-menu" aria-expanded="false">
+                                <li><a href="room_get.html">Meeting Room Details</a></li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <a href="#" class="has-arrow waves-effect">
+                                <i class="fas fa-users"></i>
+                                <span>Users</span>
+                            </a>
+                            <ul class="sub-menu" aria-expanded="false">
+                                <li><a href="user_get.html">User Details</a></li>
+                                <li><a href="user_login.html">User LogIn</a></li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <a href="#" class="has-arrow waves-effect">
+                                <i class="fas fa-sitemap"></i>
+                                <span>Roles</span>
+                            </a>
+                            <ul class="sub-menu" aria-expanded="false">
+                                <li><a href="role_get.html">Role Details</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Sidebar -->
+            </div>
+        </div>
+        <!-- Left Sidebar End -->
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+            <div class="page-content">
+                <div class="d-flex align-items-center justify-content-between">
+                    <h4 class="mb-sm-0">Create Floors</h4>
+                    <a href="floor_get.html" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-circle-left"> Back</i>
+                    </a>
+                </div>
+                <div class="container-fluid mt-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row mt-3">
+                                <div class="col-xl-12">
+
+                                    <ul class="nav nav-pills mb-3" role="tablist">
+                                        <li class="nav-item">
+                                            <a class="nav-link active" data-bs-toggle="pill" role="tab">Floor
+                                                Details</a>
+                                        </li>
+                                    </ul>
+
+                                    <div class="tab-content container-fluid h-100 mt-5">
+                                        <div class="tab-pane active" id="home" role="tabpanel">
+                                            <form id="deleteUserForm">
+                                                <div class="row mb-3">
+                                                    <div class="col-sm-6">
+                                                        <label for="delete_user_id">User ID:</label>
+                                                        <input type="text" id="delete_user_id" name="delete_user_id">
+                                                    </div>
+                                                </div>
+                                                <div class="text-lg-end">
+                                                    <button class="btn btn-soft-primary" style="font-size: medium;" type="submit">Delete</button>
+                                                </div>
+                                            </form>
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="footer">
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <script>document.write(new Date().getFullYear())</script> © SmartDigiBuild
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="text-sm-end d-none d-sm-block">
+                                    Developed <i class="mdi mdi-heart text-danger"></i> by Four Corners Technologies Pvt
+                                    Ltd
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+        <!-- END layout-wrapper -->
+
+        <!-- Right Sidebar -->
+        <div class="right-bar">
+            <div data-simplebar class="h-100">
+                <div class="rightbar-title d-flex align-items-center px-3 py-4">
+
+                    <h5 class="m-0 me-2">Settings</h5>
+
+                    <a href="javascript:void(0);" class="right-bar-toggle ms-auto">
+                        <i class="mdi mdi-close noti-icon"></i>
+                    </a>
+                </div>
+
+                <!-- Settings -->
+                <hr class="mt-0" />
+                <h6 class="text-center mb-0">Choose Layouts</h6>
+
+                <div class="p-4">
+                    <div class="mb-2">
+                        <img src="assets/images/layouts/layout-1.png" class="img-thumbnail" alt="layout-1">
+                    </div>
+
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input theme-choice" type="checkbox" id="light-mode-switch" checked>
+                        <label class="form-check-label" for="light-mode-switch">Light Mode</label>
+                    </div>
+
+                    <div class="mb-2">
+                        <img src="assets/images/layouts/layout-2.png" class="img-thumbnail" alt="layout-2">
+                    </div>
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input theme-choice" type="checkbox" id="dark-mode-switch"
+                            data-bsStyle="assets/css/bootstrap-dark.min.css"
+                            data-appStyle="assets/css/app-dark.min.css">
+                        <label class="form-check-label" for="dark-mode-switch">Dark Mode</label>
+                    </div>
+                </div>
+            </div> <!-- end slimscroll-menu-->
+        </div>
+        <!-- /Right-bar -->
+
+        <!-- Right bar overlay-->
+        <div class="rightbar-overlay"></div>
+
+        <!-- JAVASCRIPT -->
+        <script src="assets/libs/jquery/jquery.min.js"></script>
+        <script src="assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/libs/metismenu/metisMenu.min.js"></script>
+        <script src="assets/libs/simplebar/simplebar.min.js"></script>
+        <script src="assets/libs/node-waves/waves.min.js"></script>
+
+        <script src="assets/js/app.js"></script>
+
+        <script src="path/to/jquery.min.js"></script>
+        <script src="path/to/jquery.timepicker.min.js"></script>
+
+        <!-- <script>
+            $(document).ready(function () {
+                $('#created_at').timepicker({
+                    timeFormat: 'h:mm TT', // Format for the displayed time
+                    interval: 15, // Interval in minutes between each selectable time
+                    dynamic: false,
+                    dropdown: true,
+                    scrollbar: true
+                });
+            });
+        </script> -->
+
+        <!-- <script>
+            // Get the current system time
+            var currentTime = new Date();
+            var hours = currentTime.getHours();
+            var minutes = currentTime.getMinutes();
+
+            // Format the time values with leading zeros if necessary
+            if (hours < 10) {
+                hours = "0" + hours;
+            }
+            if (minutes < 10) {
+                minutes = "0" + minutes;
+            }
+
+            // Set the current time as the initial value for the input field
+            var createdInput = document.getElementById("created_at");
+            createdInput.value = hours + ":" + minutes;
+        </script>
+
+        <script>
+            const form = document.getElementById("myForm");
+
+            form.addEventListener("submit",function (event) {
+                event.preventDefault(); // Prevent form submission
+
+                const formData = new FormData(form);
+                const data = {};
+
+                for (let [key,value] of formData.entries()) {
+                    data[key] = value;
+                }
+
+                const requestOptions = {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                };
+
+                fetch("/users/",requestOptions)
+                    .then(response => response.json())
+                    .then(result => {
+                        // Handle the response from the API
+                        console.log(result);
+                    })
+                    .catch(error => {
+                        // Handle errors
+                        console.error(error);
+                    });
+            });
+
+        </script> -->
+
+        <script>
+            // Delete User
+            $('#deleteUserForm').submit(function (event) {
+                event.preventDefault();
+                deleteUser();
+            });
+        
+            function deleteUser() {
+                var userId = $('#delete_user_id').val();
+        
+                $.ajax({
+                    url: '/users/' + userId,
+                    type: 'DELETE',
+                    success: function (response) {
+                        alert('User deleted successfully');
+                        $('#deleteUserForm')[0].reset();
+                        fetchUsers();
+                    },
+                    error: function (error) {
+                        alert('Error deleting user');
+                        console.log(error);
+                    }
+                });
+            }
+        
+            // Load initial users
+            $(document).ready(function () {
+                fetchUsers();
+            });
+        </script>
+</body>
+
+</html>

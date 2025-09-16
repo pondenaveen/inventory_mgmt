@@ -1,0 +1,506 @@
+/* .css-9lyone-MuiInputBase-input-MuiOutlinedInput-input {
+    height: 0.8em !important;
+} */
+
+.css-1nvdc5e-MuiCardHeader-root {
+    padding: 15px;
+    font-size: 20px !important;
+
+}
+
+.css-69i1ev {
+    margin-top: 10px;
+}
+
+.css-17pmaar-MuiCardContent-root:last-child {
+    padding-bottom: 1px;
+}
+
+.css-17pmaar-MuiCardContent-root {
+    padding: 14px;
+}
+
+.css-uvk9nw-MuiTableCell-root {
+    padding: 10px !important;
+
+}
+
+.add {
+    background-color: rgb(151, 19, 151);
+}
+
+.add:hover {
+    background-color: rgb(151, 19, 151);
+}
+
+.submit {
+    color: white;
+    font-size: 16px;
+    margin-top: 30px;
+
+}
+
+
+
+.cancel {
+    color: rgb(85, 85, 85);
+    background-color: rgb(217, 217, 217);
+}
+
+.cancel:hover {
+    color: rgb(85, 85, 85);
+    background-color: rgb(217, 217, 217);
+}
+
+.update {
+    background-color: rgb(51, 153, 51);
+    margin-bottom: 20px;
+    font-size: 16px;
+    margin-top: 30px;
+}
+
+.update:hover {
+    background-color: rgb(51, 153, 51);
+}
+
+.css-1r3evh1-MuiTypography-root-MuiDialogTitle-root {
+    padding: 4px 24px !important;
+
+}
+
+.css-hlj6pa-MuiDialogActions-root {
+    padding: 12px !important;
+}
+
+.css-mhc70k-MuiGrid-root>.MuiGrid-item {
+    padding-top: 14px;
+}
+
+
+.css-1r3evh1-MuiTypography-root-MuiDialogTitle-root {
+    padding: 12px 24px !important;
+    /* font-size: 20px; */
+}
+
+.delete {
+    background-color: rgb(252, 70, 70);
+    color: white;
+    width: 100%;
+    margin-bottom: 10px;
+    margin-right: 18px;
+    font-size: 20px;
+}
+
+.delete:hover {
+    background-color: rgb(252, 70, 70);
+    color: white;
+}
+
+.cancel1 {
+    color: rgb(85, 85, 85);
+    background-color: rgb(217, 217, 217);
+    width: 100%;
+    margin-bottom: 10px;
+    margin-left: 18px;
+    font-size: 20px;
+}
+
+.css-nk42kx-MuiPaper-root-MuiMenu-paper-MuiPaper-root-MuiPopover-paper {
+    background-color: white;
+    width: 120px;
+    border-radius: 5px;
+}
+
+.css-e276g8-MuiButtonBase-root-MuiMenuItem-root {
+    font-size: 15px;
+    color: black;
+}
+
+.actions {
+    background-color: #ede7f6;
+    color: #5e35b1;
+    box-shadow: none;
+}
+
+.actions:hover {
+    background-color: #ede7f6;
+    color: #5e35b1;
+    box-shadow: none;
+}
+
+.css-8133hb-MuiTableCell-root {
+    font-weight: bold;
+
+    padding: 8px;
+}
+
+.css-teccuw-MuiToolbar-root-MuiTablePagination-toolbar {
+    padding: 7px;
+}
+
+
+/* .css-qfxz4f-MuiButtonBase-root-MuiButton-root {
+    
+    background-color: white;
+    box-shadow: none;
+} */
+
+.css-9d4wr9 {
+
+    min-height: calc(100vh - 131px);
+
+}
+
+
+/* .css-e276g8-MuiButtonBase-root-MuiMenuItem-root {
+    
+}
+
+.css-17x401f-MuiFormLabel-root-MuiInputLabel-root {
+    
+}
+
+.css-102lq7w-MuiTypography-root {
+    
+    /* font-size: 20px; */
+
+/* .css-1ebwkey-MuiButtonBase-root-MuiButton-root {
+    
+}
+
+.css-fp0pb7-MuiButtonBase-root-MuiButton-root {
+    
+}
+
+.css-teccuw-MuiToolbar-root-MuiTablePagination-toolbar {
+    
+
+}  */
+
+.css-1bj4zaf-MuiTypography-root-MuiLink-root-MuiAvatar-root {
+    display: none !important;
+}
+
+.user {
+    padding: 14px;
+    background-color: rgb(151, 19, 151);
+}
+
+.user:hover {
+    background-color: rgb(151, 19, 151);
+}
+
+.css-1i5jzbk-MuiTabs-indicator {
+    background-color: rgb(151, 19, 151);
+}
+
+.css-1p5pb03-MuiButtonBase-root-MuiCheckbox-root.Mui-checked,
+.css-1p5pb03-MuiButtonBase-root-MuiCheckbox-root.MuiCheckbox-indeterminate {
+    color: rgb(151, 19, 151);
+}
+
+.css-1qqsdnr-MuiAutocomplete-root .MuiOutlinedInput-root {
+    padding: 9px;
+    margin-top: -14px;
+}
+
+.MuiAutocomplete-hasPopupIcon.MuiAutocomplete-hasClearIcon.css-qm9mjt-MuiAutocomplete-root .MuiOutlinedInput-root {
+    margin-top: 12px;
+}
+
+.css-1r3evh1-MuiTypography-root-MuiDialogTitle-root {
+    padding: 15px 24px !important;
+    /* font-size: 20px; */
+
+}
+
+.errorclose {
+    /* padding: 12px 5px; */
+    color: crimson;
+    background-color: rgb(255, 214, 223);
+}
+
+.errorclose:hover {
+    color: crimson;
+    background-color: rgb(255, 214, 223);
+}
+
+.open {
+    font-size: 30px !important;
+}
+
+
+.css-1c11xzu-MuiTypography-root {
+    color: black;
+}
+
+.css-1hqeloq {
+    background-color: whitesmoke;
+}
+
+.css-rrsebv-MuiPaper-root-MuiCard-root {
+    height: 200px;
+    border: black;
+    border-radius: 0px;
+    background-color: whitesmoke;
+}
+
+.css-1pywc3a-MuiPaper-root-MuiCard-root {
+    height: 200px;
+    background-color: whitesmoke;
+    border-radius: 0px;
+}
+
+.css-w3p5hs-MuiPaper-root-MuiCard-root {
+    height: 200px;
+    background-color: whitesmoke;
+    border-radius: 0px;
+}
+
+.css-w3p5hs-MuiPaper-root-MuiCard-root {
+    height: 200px;
+    background-color: whitesmoke;
+    border-radius: 0px;
+}
+
+
+.css-zfra8o {
+    background-color: white;
+}
+
+
+.css-hpgf8j {
+    display: none;
+}
+
+.css-myeebc-MuiAvatar-root {
+    border-radius: 15px;
+    margin-right: 10px;
+    color: rgb(151, 19, 151);
+    background-color: #ede7f6;
+}
+
+.css-k1k39w-MuiBadge-badge {
+    margin-right: 10px;
+}
+
+/* .css-1qqsdnr-MuiAutocomplete-root {
+    margin-top: 13px;
+} */
+
+
+.download {
+    background-color: rgb(30, 143, 30);
+    color: white;
+}
+
+.download:hover {
+    background-color: rgb(30, 143, 30);
+    color: white;
+}
+
+
+#error-dialog-title {
+    font-size: 30px;
+}
+
+#error-dialog-description {
+    font-size: 20px;
+}
+
+
+.css-1i8sge0-MuiButtonBase-root-MuiFab-root {
+    display: none;
+}
+
+.css-1q9lxz1 {
+    display: none;
+}
+
+.css-1vkmmdj-MuiPaper-root-MuiCard-root {
+    display: none;
+}
+
+
+/* .css-1486h2m-MuiDivider-root {
+    display: none;
+} */
+
+.css-f9dckj-MuiStack-root {
+    display: none;
+}
+
+.ini {
+    color: goldenrod;
+    background-color: rgb(255, 245, 188);
+}
+
+.ini:hover {
+    color: goldenrod;
+    background-color: rgb(255, 245, 188);
+
+
+
+}
+
+.edit:hover {
+    background-color: rgb(221, 255, 221);
+    color: rgb(3, 162, 3);
+}
+
+.dasset:hover {
+    background-color: rgb(255, 233, 233);
+    color: red;
+}
+
+.vasset:hover {
+    background-color: rgb(216, 238, 252);
+    color: rgb(39, 39, 255);
+}
+
+.save {
+    color: #5e35b1;
+    background-color: #eae0ff;
+}
+
+.save:hover {
+    color: #5e35b1;
+    background-color: #eae0ff;
+}
+
+.app {
+    color: green;
+    background-color: rgb(196, 255, 196);
+}
+
+.app:hover {
+    color: green;
+    background-color: rgb(196, 255, 196);
+}
+
+.custom {
+    padding-bottom: 0px;
+}
+
+.dreport {
+    background-color: white;
+    box-shadow: none;
+}
+
+.dreport:hover {
+    background-color: white;
+    box-shadow: none;
+}
+
+.dicon {
+    background-color: white;
+}
+
+.dicon:hover {
+    background-color: white;
+}
+
+
+.MuiAutocomplete-hasPopupIcon.css-1qqsdnr-MuiAutocomplete-root .MuiOutlinedInput-root,
+.MuiAutocomplete-hasClearIcon.css-1qqsdnr-MuiAutocomplete-root .MuiOutlinedInput-root {
+    padding-right: 65px;
+}
+
+
+:where(.css-dev-only-do-not-override-3rel02).ant-picker-calendar.ant-picker-calendar-full .ant-picker-calendar-date {
+    display: block;
+    width: auto;
+    height: auto;
+    margin: 0 4px;
+    padding: 4px 8px 0;
+    border: 0;
+    border-top: 2px solid rgba(5, 5, 5, 0.06);
+    border-radius: 0;
+    transition: background 0.3s;
+    border-color: black;
+}
+
+.css-9d4wr9 {
+    /* box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2); */
+    background-color: rgb(222, 222, 222);
+    /* padding: 20px 20px 10px 20px !important;
+     */
+
+}
+
+.css-4ejydu-MuiPaper-root-MuiCard-root {
+    border-radius: 12px !important;
+}
+
+.css-o4begf-MuiAvatar-root {
+    background-color: white !important;
+    color: black;
+
+
+}
+
+.css-o4begf-MuiAvatar-root:hover {
+    background-color: white !important;
+    color: black;
+}
+
+.css-126euq6-MuiButtonBase-root-MuiListItemButton-root.Mui-selected {
+    color: #5e35b1;
+    background-color: #e1d3f6;
+
+}
+
+
+.css-1ebqi03-MuiGrid-root>.MuiGrid-item {
+    padding-top: 18px !important;
+}
+
+.css-1rmvxtn-MuiTableCell-root {
+    padding: 6px;
+}
+
+.css-mhc70k-MuiGrid-root>.MuiGrid-item {
+    padding-top: 18px !important;
+}
+
+.no {
+    color: rgb(85, 85, 85);
+    background-color: rgb(217, 217, 217);
+    width: 50%;
+    height: 50px;
+}
+
+.yes {
+    background-color: rgb(151, 19, 151);
+    color: white;
+    width: 50%;
+    height: 50px;
+}
+
+.no:hover {
+    color: rgb(85, 85, 85);
+    background-color: rgb(217, 217, 217);
+    width: 50%;
+    height: 50px;
+}
+
+.yes:hover {
+    background-color: rgb(151, 19, 151);
+    color: white;
+    width: 50%;
+    height: 50px;
+}
+
+.bupload {
+    background-color: rgb(32, 139, 234);
+    color: white;
+    border-radius: 10%;
+    margin-left: 10px;
+}
+
+.bupload:hover {
+    background-color: rgb(32, 139, 234);
+    color: white;
+    border-radius: 10%;
+    margin-left: 10px;
+}

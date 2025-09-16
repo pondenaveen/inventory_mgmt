@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+    <title>Bookings | Smartdigi - Admin & Dashboard Template</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+    <meta content="Themesdesign" name="author" />
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/logo 1.png">
+
+    <!-- Bootstrap Css -->
+    <link href="assets/css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+    <!-- Icons Css -->
+    <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <!-- App Css-->
+    <link href="assets/css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
+
+    <link rel="stylesheet" href="path/to/jquery.timepicker.min.css">
+
+    <div class="col-xl-6">
+        <div class="card">
+            <!-- Existing card code -->
+        </div>
+    </div>
+
+    <style>
+        .btn-dark.btn-hover:hover {
+            background-color: #343a40;
+            border-color: #343a40;
+        }
+
+        .remove-display {
+            display: block !important;
+        }
+
+
+
+        .alert-box {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .alert-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+
+
+        .alert-text {
+            text-align: left;
+        }
+
+        .alert-text strong {
+            font-size: 24px;
+        }
+
+        .alert-text label {
+            display: block;
+            margin-bottom: 1px;
+        }
+
+        .alert-text input {
+            width: 100%;
+            height: 35px;
+            border-bottom: 1px;
+            padding: 2px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            box-sizing: border-box;
+        }
+
+        .alert-button-container {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+
+        .alert-button {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .alert-button-primary {
+            background-color: #337ab7;
+            color: #fff;
+        }
+
+        .alert-button-secondary {
+            background-color: #ccc;
+            color: #333;
+        }
+    </style>
+
+</head>
+
+<body data-sidebar="dark">
+    <!-- <body data-layout="horizontal" data-topbar="dark"> -->
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+        <header id="page-topbar">
+            <div class="navbar-header">
+                <div class="d-flex">
+                    <!-- LOGO -->
+                    <div class="navbar-brand-box text-center">
+                        <a href="index.html" class="logo logo-dark">
+                            <span class="logo-sm">
+                                <img src="assets/images/logo 1.png" alt="logo-sm-dark" height="22">
+                            </span>
+                            <span class="logo-lg">
+                                <img src="assets/images/logo 1.png" alt="logo-dark" height="24">
+                            </span>
+                        </a>
+
+                        <a href="index.html" class="logo logo-light">
+                            <span class="logo-sm">
+                                <img src="assets/images/logo 1.png" alt="logo-sm-light" height="22">
+                            </span>
+                            <span class="logo-lg">
+                                <img src="assets/images/logo 1.png" alt="logo-light" height="24">
+                            </span>
+                        </a>
+                    </div>
+
+                    <button type="button" class="btn btn-sm px-3 font-size-24 header-item waves-effect"
+                        id="vertical-menu-btn">
+                        <i class="ri-menu-2-line align-middle"></i>
+                    </button>
+                </div>
+
+                <div class="d-flex">
+                    <div class="dropdown d-none d-lg-inline-block ms-1">
+                        <button type="button" class="btn header-item noti-icon waves-effect" data-toggle="fullscreen">
+                            <i class="ri-fullscreen-line"></i>
+                        </button>
+                    </div>
+
+                    <div class="dropdown d-inline-block user-dropdown">
+                        <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
+                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img class="rounded-circle header-profile-user" src="assets/images/PngItem_203432.png"
+                                alt="Header Avatar">
+                            <span class="d-none d-xl-inline-block ms-1" id="username"></span>
+                            <i class="mdi mdi-chevron-down d-none d-xl-inline-block"></i>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <a class="dropdown-item text-danger" href="#" id="logoutBtn">
+                                <i class="ri-shut-down-line align-middle me-1 text-danger"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="dropdown d-inline-block">
+                        <button type="button" class="btn header-item noti-icon right-bar-toggle waves-effect">
+                            <i class="mdi mdi-cog"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ========== Left Sidebar Start ========== -->
+        <div class="vertical-menu">
+
+            <div data-simplebar class="h-100">
+
+                <!--- Sidemenu -->
+                <div id="sidebar-menu">
+                    <!-- Left Menu Start -->
+                    <ul class="metismenu list-unstyled" id="side-menu">
+                        <li class="menu-title">Menu</li>
+
+                        <!-- <li>
+                            <a href="userIndex.html" class="waves-effect">
+                                <i class="mdi mdi-home-variant-outline"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li> -->
+
+                        <li>
+                            <a href="#" class="has-arrow waves-effect">
+                                <i class="fas fa-hotel"></i>
+                                <span>Bookings</span>
+                            </a>
+                            <ul class="sub-menu" aria-expanded="false">
+                                <li><a id="booking-get-link" href="booking2_post.html">Booking Details</a></li>
+                                <!-- <li><a id="floor-get-link" href="floor_get.html">Floor Deatils</a></li> -->
+                            </ul>
+                        </li>
+
+                        <!-- <li>
+                            <a href="#" class="has-arrow waves-effect">
+                                <i class="fas fa-users"></i>
+                                <span>Users</span>
+                            </a>
+                            <ul class="sub-menu" aria-expanded="false">
+                                <li><a href="user_get.html">User Details</a></li>
+                                <li><a href="user_login.html">User LogIn</a></li>
+                            </ul>
+                        </li> -->
+
+                    </ul>
+                </div>
+                <!-- Sidebar -->
+            </div>
+        </div>
+        <!-- Left Sidebar End -->
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+            <div class="page-content">
+                <!-- <div class="d-flex align-items-center justify-content-between">
+                    <h3 class="mb-sm-0"><b>Create Booking</b></h3>
+                    <a id="back-get-link" href="booking2_get.html" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-circle-left"> Back</i>
+                    </a>
+                </div> -->
+                <div class="container-fluid mt-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row mt-3">
+                                <div class="col-xl-12">
+                                    <ul class="nav nav-pills mb-3" role="tablist">
+                                        <li class="nav-item">
+                                            <a class="nav-link active" data-bs-toggle="pill" role="tab">New Booking
+                                            </a>
+                                        </li>
+                                    </ul>
+
+                                    <div class="tab-content container-fluid h-100 mt-5">
+                                        <div class="tab-pane active" id="home" role="tabpanel">
+                                            <form id="createForm" action="booking_get.html">
+                                                <div class="row mb-3">
+                                                    <div class="col-md-6">
+                                                        <label for="user_id" class="form-label">User ID<span
+                                                                class="text-danger"> *</span></label>
+                                                        <input type="text" class="form-control" id="user_id"
+                                                            name="user_id" readonly>
+                                                    </div>
+
+                                                    <div class="col-md-6">
+                                                        <label for="meeting_room_id" class="form-label">Meeting Room
+                                                            Name<span class="text-danger"> *</span></label>
+                                                        <select class="form-control" id="meeting_room_id"
+                                                            name="meeting_room_id" required></select>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row mb-3">
+                                                    <div class="col-md-6">
+                                                        <label for="start_time" class="form-label">Start Time<span
+                                                                class="text-danger"> *</span></label>
+                                                        <input type="datetime-local" class="form-control"
+                                                            id="start_time" name="start_time" required>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label for="end_time" class="form-label">End Time<span
+                                                                class="text-danger"> *</span></label>
+                                                        <input type="datetime-local" class="form-control" id="end_time"
+                                                            name="end_time" required>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row mb-3">
+                                                    <div class="col-md-6">
+                                                        <label for="notes" class="form-label">Notes</label>
+                                                        <textarea class="form-control" id="notes" name="notes"
+                                                            style="height: 20px;"></textarea>
+                                                    </div>
+                                                </div>
+
+                                                <div class="text-lg-end">
+                                                    <button class="btn btn-soft-primary" type="submit">Submit</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+
+                                    <div id="popupForm" class="alert-box">
+                                        <div class="alert-content">
+                                            <div id="formFields" class="alert-text" style="background-color: white;">
+                                                <strong style="font-size: 24px;">Booking Details:</strong><br>
+                                                <label for="username">Username:</label><br>
+                                                <input type="text" id="username" readonly><br>
+                                                <label for="meetingRoomName">Meeting Room Name:</label><br>
+                                                <input type="text" id="meetingRoomName" readonly><br>
+                                                <label for="startTime">Start Time:</label><br>
+                                                <input type="text" id="startTime" readonly><br>
+                                                <label for="endTime">End Time:</label><br>
+                                                <input type="text" id="endTime" readonly><br>
+                                            </div>
+                                            <div class="alert-button-container">
+                                                <button id="cancelButton" class="alert-button alert-button-secondary"
+                                                    style="width: 45%;">Cancel</button>
+                                                <button id="bookButton" class="alert-button alert-button-primary"
+                                                    type="submit"
+                                                    style="width: 53%;background-color:  dodgerblue;">Book</button>
+                                                <button id="closeButton" class="alert-button"
+                                                    style="width: 100%;background-color: dodgerblue;">Close</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="footer">
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <script>document.write(new Date().getFullYear())</script> © SmartDigiBuild
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="text-sm-end d-none d-sm-block">
+                                    Developed <i class="mdi mdi-heart text-danger"></i> by Four Corners Technologies Pvt
+                                    Ltd
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+        <!-- END layout-wrapper -->
+
+        <!-- Right Sidebar -->
+        <div class="right-bar">
+            <div data-simplebar class="h-100">
+                <div class="rightbar-title d-flex align-items-center px-3 py-4">
+
+                    <h5 class="m-0 me-2">Settings</h5>
+
+                    <a href="javascript:void(0);" class="right-bar-toggle ms-auto">
+                        <i class="mdi mdi-close noti-icon"></i>
+                    </a>
+                </div>
+
+                <!-- Settings -->
+                <hr class="mt-0" />
+                <h6 class="text-center mb-0">Choose Layouts</h6>
+
+                <div class="p-4">
+                    <div class="mb-2">
+                        <img src="assets/images/layouts/layout-1.png" class="img-thumbnail" alt="layout-1">
+                    </div>
+
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input theme-choice" type="checkbox" id="light-mode-switch" checked>
+                        <label class="form-check-label" for="light-mode-switch">Light Mode</label>
+                    </div>
+
+                    <div class="mb-2">
+                        <img src="assets/images/layouts/layout-2.png" class="img-thumbnail" alt="layout-2">
+                    </div>
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input theme-choice" type="checkbox" id="dark-mode-switch"
+                            data-bsStyle="assets/css/bootstrap-dark.min.css"
+                            data-appStyle="assets/css/app-dark.min.css">
+                        <label class="form-check-label" for="dark-mode-switch">Dark Mode</label>
+                    </div>
+                </div>
+            </div> <!-- end slimscroll-menu-->
+        </div>
+        <!-- /Right-bar -->
+
+        <!-- Right bar overlay-->
+        <div class="rightbar-overlay"></div>
+
+        <!-- JAVASCRIPT -->
+        <script src="assets/libs/jquery/jquery.min.js"></script>
+        <script src="assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/libs/metismenu/metisMenu.min.js"></script>
+        <script src="assets/libs/simplebar/simplebar.min.js"></script>
+        <script src="assets/libs/node-waves/waves.min.js"></script>
+
+        <script src="assets/js/app.js"></script>
+
+        <script src="path/to/jquery.min.js"></script>
+        <script src="path/to/jquery.timepicker.min.js"></script>
+
+        <script>
+            // Get the current system time
+            var currentTime = new Date();
+            var hours = currentTime.getHours();
+            var minutes = currentTime.getMinutes();
+
+            // Format the time values with leading zeros if necessary
+            if (hours < 10) {
+                hours = "0" + hours;
+            }
+            if (minutes < 10) {
+                minutes = "0" + minutes;
+            }
+
+            // Set the current time as the initial value for the input field
+            var createdInput = document.getElementById("created_at");
+            createdInput.value = hours + ":" + minutes;
+        </script>
+
+        <script>
+            $(document).ready(function () {
+                // Fetch meeting rooms and populate dropdown
+                function fetchMeetingRooms() {
+                    $.ajax({
+                        url: '/meeting_rooms/',
+                        type: 'GET',
+                        success: function (response) {
+                            // Handle success response
+                            var meetingRooms = response;
+                            populateMeetingRoomDropdown(meetingRooms);
+                        },
+                        error: function (xhr,textStatus,errorThrown) {
+                            // Handle error response
+                            console.log(xhr.responseText);
+                        }
+                    });
+                }
+
+                // Populate meeting room dropdown
+                function populateMeetingRoomDropdown(meetingRooms) {
+                    var meetingRoomDropdown = $('#meeting_room_id');
+                    meetingRoomDropdown.empty();
+
+                    meetingRooms.forEach(function (meetingRoom) {
+                        var option = $('<option></option>');
+                        option.val(meetingRoom.id);
+                        option.text(meetingRoom.name);
+                        meetingRoomDropdown.append(option);
+                    });
+                }
+
+                // Load meeting rooms and populate dropdown on page load
+                fetchMeetingRooms();
+            });
+        </script>
+
+        <script>
+            $(document).ready(function () {
+                var urlParams = new URLSearchParams(window.location.search);
+                var accessToken = urlParams.get("response");
+                console.log('accessToken current user:',accessToken);
+
+                // Fetch current user
+                $.ajax({
+                    url: '/users/me',
+                    type: 'GET',
+                    headers: {
+                        'Authorization': 'Bearer ' + accessToken
+                    },
+                    success: function (response) {
+                        console.log('userName:',response.id);
+                        $('#user_id').val(response.id);
+                    },
+                    error: function (error) {
+                        console.log('Error retrieving current user:',error);
+                    }
+                });
+
+                // Show popup form
+                function showPopupForm(message,isSuccess,showBookButton) {
+                    var popupForm = document.getElementById('popupForm');
+                    var formFields = document.getElementById('formFields');
+                    var closeButton = document.getElementById('closeButton');
+                    var cancelButton = document.getElementById('cancelButton');
+                    var bookButton = document.getElementById('bookButton');
+
+                    if (isSuccess) {
+                        formFields.classList.add('alert-success');
+                        closeButton.style.display = 'block'; // Show close button for success
+                        cancelButton.style.display = 'none'; // Hide cancel button for success
+                        bookButton.style.display = 'none'; // Hide book button for success
+                    } else {
+                        formFields.classList.add('alert-error');
+                        closeButton.style.display = 'none'; // Hide close button for error
+                        cancelButton.style.display = 'block'; // Show cancel button for error
+                        bookButton.style.display = showBookButton ? 'block' : 'none'; // Show book button based on showBookButton parameter
+                    }
+
+                    // Set the message within the form fields
+                    formFields.innerHTML = message;
+
+                    popupForm.style.display = 'flex';
+
+                    // Close the form when Close button is clicked
+                    closeButton.onclick = function () {
+                        popupForm.style.display = 'none';
+                        formFields.classList.remove('alert-success');
+                        formFields.classList.remove('alert-error');
+                    };
+
+                    // Close the form when Cancel button is clicked
+                    cancelButton.onclick = function () {
+                        popupForm.style.display = 'none';
+                        formFields.classList.remove('alert-success');
+                        formFields.classList.remove('alert-error');
+                    };
+
+                    bookButton.onclick = function () {
+                        window.localStorage.href = "booking2_post.html?response=" + encodeURIComponent(accessToken);
+                        popupForm.style.display = 'none'; // Close the popup form
+                    };
+                }
+
+                // Create booking form submission
+                $('#createForm').submit(function (event) {
+                    event.preventDefault();
+                    createBooking();
+                });
+
+                function createBooking() {
+                    var bookingData = {
+                        user_id: $('#user_id').val(),
+                        meeting_room_id: $('#meeting_room_id').val(),
+                        start_time: $('#start_time').val(),
+                        end_time: $('#end_time').val(),
+                        notes: $('#notes').val(),
+                        status: $('#status').val(),
+                    };
+
+                    $.ajax({
+                        url: '/bookings/',
+                        type: 'POST',
+                        data: JSON.stringify(bookingData),
+                        contentType: 'application/json',
+                        success: function (response) {
+                            var details =
+                                "<strong style='color: orange; font-size: 28px;'>Booking Details</strong><br>" +
+                                "<label style='color: black;' for='userId'>User ID:</label>" +
+                                "<input style='margin-bottom:20px' type='text' id='userId' value='" +
+                                bookingData.user_id +
+                                "' readonly><br>" +
+                                "<label style='color: black;' for='meetingRoomName'>Meeting Room Name:</label>" +
+                                "<input style='margin-bottom:20px' type='text' id='meetingRoomName' value='" +
+                                $('#meeting_room_id option:selected').text() +
+                                "' readonly><br>" +
+                                "<label style='color: black;' for='startTime'>Start Time:</label>" +
+                                "<input style='margin-bottom:20px' type='text' id='startTime' value='" +
+                                bookingData.start_time +
+                                "' readonly><br>" +
+                                "<label style='color: black;' for='endTime'>End Time:</label>" +
+                                "<input style='margin-bottom:20px' type='text' id='endTime' value='" +
+                                bookingData.end_time +
+                                "' readonly>" +
+                                "<br><strong style='color: green;'>Your meeting room has been booked.</strong>";
+
+                            showPopupForm(details,true,false);
+
+                            $('#createForm')[0].reset();
+
+                            // Redirect to the table page
+                            // window.location.href = 'booking_get.html';
+                        },
+                        error: function (error) {
+                            var errorMessage = 'Error creating booking';
+                            var details =
+                                "<strong style='color: orange; font-size: 28px;'>Booking Details</strong><br>" +
+                                "<label for='userId'>User ID:</label>" +
+                                "<input style='margin-bottom:20px' type='text' id='userId' value='" +
+                                bookingData.user_id +
+                                "' readonly><br>" +
+                                "<label for='meetingRoomName'>Meeting Room Name:</label>" +
+                                "<input style='margin-bottom:20px' type='text' id='meetingRoomName' value='" +
+                                $('#meeting_room_id option:selected').text() +
+                                "' readonly><br>" +
+                                "<label for='startTime'>Start Time:</label>" +
+                                "<input style='margin-bottom:20px' type='text' id='startTime' value='" +
+                                bookingData.start_time +
+                                "' readonly><br>" +
+                                "<label for='endTime'>End Time:</label>" +
+                                "<input style='margin-bottom:20px' type='text' id='endTime' value='" +
+                                bookingData.end_time +
+                                "' readonly>" +
+                                "<br><strong style='color: red;'>This meeting room is not available between " +
+                                formatTime(bookingData.start_time) + " and " + formatTime(bookingData.end_time) + ".</strong>";
+
+                            showPopupForm(details,false,true);
+
+                            // // Display the popup form on index4.html page with the provided details
+                            // var redirectURL = "index4.html?details=" + encodeURIComponent(details) + "&success=true";
+                            // window.open(redirectURL,"_blank");
+
+                            // console.log(error);
+                        },
+                    });
+                }
+
+                function formatTime(time) {
+                    var formattedTime = new Date(time).toLocaleString('en-US',{
+                        hour: 'numeric',
+                        minute: 'numeric',
+                        hour12: true
+                    });
+
+                    return formattedTime;
+                }
+            });
+        </script>
+
+
+        <script>
+            $(document).ready(function () {
+                var urlParams = new URLSearchParams(window.location.search);
+                var accessToken = urlParams.get("response");
+                console.log('accessToken current user:',accessToken);
+
+                // Fetch current user
+                $.ajax({
+                    url: '/users/me',
+                    type: 'GET',
+                    headers: {
+                        'Authorization': 'Bearer ' + accessToken
+                    },
+                    success: function (response) {
+                        console.log('userName:',response.first_name + " " + response.last_name);
+                        $('#username').text(response.first_name + " " + response.last_name);
+                    },
+                    error: function (error) {
+                        console.log('Error retrieving current user:',error);
+                    }
+                });
+            });
+        </script>
+
+        <script>
+            document.getElementById('logoutBtn').addEventListener('click',function (event) {
+                event.preventDefault(); // Prevent the default link behavior
+
+                // Perform logout actions here
+                logoutUser();
+            });
+
+            function logoutUser() {
+                var urlParams = new URLSearchParams(window.location.search);
+                var accessToken = urlParams.get('response');
+
+                $.ajax({
+                    url: '/users/logout',
+                    type: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + accessToken
+                    },
+                    success: function (response) {
+                        console.log('Logout successful');
+                        // Redirect to the login page or any other appropriate page
+
+                        // Clear browser history
+                        preventBack();
+                        window.location.href = 'Login.html';
+                    },
+                    error: function (xhr,textStatus,errorThrown) {
+                        console.log('Error during logout');
+                        // Redirect to the login page or any other appropriate page
+                        // window.location.href = 'login.html';
+                    }
+                });
+            }
+
+            function preventBack() { window.history.forward(); }
+            setTimeout("preventBack()",0);
+            window.onunload = function () { null };
+        </script>
+
+        <script>
+            $(document).ready(function () {
+                var urlParams = new URLSearchParams(window.location.search);
+                var accessToken = urlParams.get("response");
+                console.log('accessToken current user:',accessToken);
+
+                // Fetch current user
+                $.ajax({
+                    url: '/users/me',
+                    type: 'GET',
+                    headers: {
+                        'Authorization': 'Bearer ' + accessToken
+                    },
+                    success: function (response) {
+                        console.log('userName:',response.first_name + " " + response.last_name);
+                        $('#username').text(response.first_name + " " + response.last_name);
+                    },
+                    error: function (error) {
+                        console.log('Error retrieving current user:',error);
+                    }
+                });
+
+                var bookGetLink = document.getElementById('booking-get-link');
+                bookGetLink.href = "booking2_post.html?response=" + encodeURIComponent(accessToken);
+                console.log('Index value:  ',bookGetLink.href);
+            });
+        </script>
+</body>
+
+</html>

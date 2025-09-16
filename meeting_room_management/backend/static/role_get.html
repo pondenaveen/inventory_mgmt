@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+    <title>Role | Smartdigi - Admin & Dashboard Template</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+    <meta content="Themesdesign" name="author" />
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/logo 1.png">
+
+    <!-- DataTables -->
+    <link href="assets/libs/datatables.net-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/libs/datatables.net-buttons-bs4/css/buttons.bootstrap4.min.css" rel="stylesheet"
+        type="text/css" />
+
+    <!-- Responsive datatable examples -->
+    <link href="assets/libs/datatables.net-responsive-bs4/css/responsive.bootstrap4.min.css" rel="stylesheet"
+        type="text/css" />
+
+    <!-- Bootstrap Css -->
+    <link href="assets/css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+    <!-- Icons Css -->
+    <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <!-- App Css-->
+    <link href="assets/css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
+
+    <style>
+        td.actions {
+            padding: 0;
+        }
+
+        td.actions .btn {
+            margin-right: 1px;
+        }
+
+        #datatable {
+            border-collapse: collapse;
+            border-spacing: 0;
+            width: 100%;
+        }
+
+        #datatable th,
+        #datatable td {
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        #datatable th {
+            line-height: [height of the cell]px;
+        }
+
+        @keyframes blink-animation {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .blink {
+            animation: blink-animation 1s infinite;
+        }
+
+        .blink {
+            animation: blink-animation 1s infinite;
+        }
+
+        .search-container {
+            position: absolute;
+            top: 15px;
+
+            text-align: right;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-container input[type="text"] {
+            padding: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .search-container button {
+            padding: 5px 10px;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            margin-left: 5px;
+            cursor: pointer;
+        }
+
+        .search-container button:hover {
+            background-color: #45a049;
+        }
+
+
+        .pagination-container {
+            position: absolute;
+            bottom: 4px;
+            right: 10px;
+            text-align: right;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+        }
+
+        .pagination .page-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            margin: 0 5px;
+            background-color: #0bb197;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+
+        .pagination .page-link:hover {
+            background-color: #ccc;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 20px;
+        }
+
+        .toggle-switch .toggle-input {
+            display: none;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            border-radius: 20px;
+            transition: background-color 0.2s;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 2px;
+            bottom: 2px;
+            background-color: white;
+            border-radius: 50%;
+            transition: transform 0.2s;
+        }
+
+        .toggle-input:checked+.toggle-slider {
+            background-color: #0bb197;
+        }
+
+        .toggle-input:checked+.toggle-slider:before {
+            transform: translateX(20px);
+        }
+
+        .toggle-switch.toggle-switch-large {
+            transform: scale(1.2);
+
+        }
+    </style>
+
+</head>
+
+<body data-sidebar="dark">
+
+    <!-- <body data-layout="horizontal" data-topbar="dark"> -->
+
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+        <header id="page-topbar">
+            <div class="navbar-header">
+                <div class="d-flex">
+                    <!-- LOGO -->
+                    <div class="navbar-brand-box text-center">
+                        <a href="index.html" class="logo logo-dark">
+                            <span class="logo-sm">
+                                <img src="assets/images/logo 1.png" alt="logo-sm-dark" height="22">
+                            </span>
+                            <span class="logo-lg">
+                                <img src="assets/images/logo 1.png" alt="logo-dark" height="24">
+                            </span>
+                        </a>
+
+                        <a href="index.html" class="logo logo-light">
+                            <span class="logo-sm">
+                                <img src="assets/images/logo 1.png" alt="logo-sm-light" height="22">
+                            </span>
+                            <span class="logo-lg">
+                                <img src="assets/images/logo 1.png" alt="logo-light" height="24">
+                            </span>
+                        </a>
+                    </div>
+                    <button type="button" class="btn btn-sm px-3 font-size-24 header-item waves-effect"
+                        id="vertical-menu-btn">
+                        <i class="ri-menu-2-line align-middle"></i>
+                    </button>
+                </div>
+
+                <div class="d-flex">
+                    <div class="dropdown d-none d-lg-inline-block ms-1">
+                        <button type="button" class="btn header-item noti-icon waves-effect" data-toggle="fullscreen">
+                            <i class="ri-fullscreen-line"></i>
+                        </button>
+                    </div>
+
+                    <div class="dropdown d-inline-block user-dropdown">
+                        <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
+                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img class="rounded-circle header-profile-user" src="assets/images/PngItem_203432.png"
+                                alt="Header Avatar">
+                            <span class="d-none d-xl-inline-block ms-1" id="username"></span>
+                            <i class="mdi mdi-chevron-down d-none d-xl-inline-block"></i>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <a class="dropdown-item text-danger" href="#" id="logoutBtn">
+                                <i class="ri-shut-down-line align-middle me-1 text-danger"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+
+
+                    <div class="dropdown d-inline-block">
+                        <button type="button" class="btn header-item noti-icon right-bar-toggle waves-effect">
+                            <i class="mdi mdi-cog"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- ========== Left Sidebar Start ========== -->
+        <div class="vertical-menu">
+
+            <div data-simplebar class="h-100">
+
+                <!--- Sidemenu -->
+                <div id="sidebar-menu">
+                    <!-- Left Menu Start -->
+                    <ul class="metismenu list-unstyled" id="side-menu">
+                        <li class="menu-title">Menu</li>
+
+                        <li>
+                            <a id="index-get-link" href="index.html" class="waves-effect">
+                                <i class="mdi mdi-home-variant-outline"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#" class="has-arrow waves-effect">
+                                <i class="fas fa-layer-group"></i>
+                                <span>Floors</span>
+                            </a>
+                            <ul class="sub-menu" aria-expanded="false">
+                                <li><a id="floor-get-link" href="floor_get.html">Floor Details</a></li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <a href="#" class="has-arrow waves-effect">
+                                <i class="fas fa-hotel"></i>
+                                <span>Bookings</span>
+                            </a>
+                            <ul class="sub-menu" aria-expanded="false">
+                                <li><a id="booking-get-link" href="booking_get.html">Booking Details</a></li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <a href="#" class="has-arrow waves-effect">
+                                <i class="fas fa-door-closed"></i>
+                                <span>Meeting Room</span>
+                            </a>
+                            <ul class="sub-menu" aria-expanded="false">
+                                <li><a id="meeting-get-link" href="room_get.html">Meeting Room Details</a></li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <a href="#" class="has-arrow waves-effect">
+                                <i class="fas fa-users"></i>
+                                <span>Users</span>
+                            </a>
+                            <ul class="sub-menu" aria-expanded="false">
+                                <li><a id="user-get-link" href="user_get.html">User Details</a></li>
+                                <!-- <li><a href="user_login.html">User LogIn</a></li> -->
+                            </ul>
+                        </li>
+
+                        <li>
+                            <a href="#" class="has-arrow waves-effect">
+                                <i class="fas fa-sitemap"></i>
+                                <span>Roles</span>
+                            </a>
+                            <ul class="sub-menu" aria-expanded="false">
+                                <li><a id="role-get-link" href="role_get.html">Role Details</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Sidebar -->
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+
+            <div class="page-content">
+                <div class="container-fluid">
+
+                    <!-- start page title -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                                <h4 class="mb-sm-0" style="font-size: 25px;">Role Details</h4>
+                                <a id="rolepost-get-link" href="role_post.html">
+                                    <button class="btn btn-primary" id="add-site-btn"> <span class="blink">Add
+                                            Role</span></button>
+                                </a>
+
+                            </div>
+
+                        </div>
+                    </div>
+                    <!-- end page title -->
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="search-container"><b style="font-size: 18px;">Search:&nbsp;</b>
+                                        <input type="text" id="searchInput" placeholder="Search by Roles">
+                                    </div></br></br>
+                                    <table id="rolesTable" class="table table-bordered dt-responsive nowrap"
+                                        style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                                        <thead>
+                                            <tr>
+                                                <!-- <th style="text-align: center;font-size: 17px;font-weight: bold;">Role
+                                                    Id</th> -->
+                                                <th style="text-align: center;font-size: 17px;font-weight: bold;">Role
+                                                    Name</th>
+                                                <th style="text-align: center;font-size: 17px;font-weight: bold;">is
+                                                    active</th>
+                                                <th
+                                                    style="text-align: center; line-height: [height of the cell]px;font-size: 17px;font-weight: bold;">
+                                                    Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="rolesTableBody">
+                                        </tbody>
+
+                                    </table>
+                                    <!-- Pagination -->
+                                    <div id="pagination" class="pagination-container">
+
+                                        <!-- Add more buttons for additional pages -->
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div> <!-- end row -->
+
+
+                </div> <!-- container-fluid -->
+            </div>
+            <!-- End Page-content -->
+
+            <footer class="footer">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <script>document.write(new Date().getFullYear())</script> © SmartDigiBuild
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="text-sm-end d-none d-sm-block">
+                                Developed <i class="mdi mdi-heart text-danger"></i> by FourCorners Technologies Pvt Ltd
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+        <!-- end main content-->
+    </div>
+    <!-- END layout-wrapper -->
+
+    <!-- Right Sidebar -->
+    <div class="right-bar">
+        <div data-simplebar class="h-100">
+            <div class="rightbar-title d-flex align-items-center px-3 py-4">
+                <h5 class="m-0 me-2">Settings</h5>
+                <a href="javascript:void(0);" class="right-bar-toggle ms-auto">
+                    <i class="mdi mdi-close noti-icon"></i>
+                </a>
+            </div>
+
+            <!-- Settings -->
+            <hr class="mt-0" />
+            <h6 class="text-center mb-0">Choose Layouts</h6>
+
+            <div class="p-4">
+                <div class="mb-2">
+                    <img src="assets/images/layouts/layout-1.png" class="img-thumbnail" alt="layout-1">
+                </div>
+
+                <div class="form-check form-switch mb-3">
+                    <input class="form-check-input theme-choice" type="checkbox" id="light-mode-switch" checked>
+                    <label class="form-check-label" for="light-mode-switch">Light Mode</label>
+                </div>
+
+                <div class="mb-2">
+                    <img src="assets/images/layouts/layout-2.png" class="img-thumbnail" alt="layout-2">
+                </div>
+                <div class="form-check form-switch mb-3">
+                    <input class="form-check-input theme-choice" type="checkbox" id="dark-mode-switch"
+                        data-bsStyle="assets/css/bootstrap-dark.min.css" data-appStyle="assets/css/app-dark.min.css">
+                    <label class="form-check-label" for="dark-mode-switch">Dark Mode</label>
+                </div>
+            </div>
+        </div> <!-- end slimscroll-menu-->
+    </div>
+    <!-- /Right-bar -->
+
+    <!-- Right bar overlay-->
+    <div class="rightbar-overlay"></div>
+
+    <!-- JAVASCRIPT -->
+    <script src="assets/libs/jquery/jquery.min.js"></script>
+    <script src="assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/libs/metismenu/metisMenu.min.js"></script>
+    <script src="assets/libs/simplebar/simplebar.min.js"></script>
+    <script src="assets/libs/node-waves/waves.min.js"></script>
+
+    <!-- Required datatable js -->
+    <script src="assets/libs/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="assets/libs/datatables.net-bs4/js/dataTables.bootstrap4.min.js"></script>
+    <!-- Buttons examples -->
+    <script src="assets/libs/datatables.net-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="assets/libs/datatables.net-buttons-bs4/js/buttons.bootstrap4.min.js"></script>
+    <script src="assets/libs/jszip/jszip.min.js"></script>
+    <script src="assets/libs/pdfmake/build/pdfmake.min.js"></script>
+    <script src="assets/libs/pdfmake/build/vfs_fonts.js"></script>
+    <script src="assets/libs/datatables.net-buttons/js/buttons.html5.min.js"></script>
+    <script src="assets/libs/datatables.net-buttons/js/buttons.print.min.js"></script>
+    <script src="assets/libs/datatables.net-buttons/js/buttons.colVis.min.js"></script>
+    <!-- Responsive examples -->
+    <script src="assets/libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="assets/libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js"></script>
+
+    <!-- Datatable init js -->
+    <script src="assets/js/pages/datatables.init.js"></script>
+
+    <script src="assets/js/app.js"></script>
+
+
+
+    <script>
+        // Delete floor
+        function deleteRole(roleId) {
+            // Send an AJAX request to delete the floor with the specified ID
+            $.ajax({
+                url: '/roles/' + roleId,
+                type: 'DELETE',
+                success: function (response) {
+                    // Handle success response
+                    console.log('Role deleted with ID: ' + roleId);
+                    // Reload the page to show the remaining data
+                    location.reload();
+                },
+                error: function (xhr,textStatus,errorThrown) {
+                    // Handle error response
+                    console.log(xhr.responseText);
+                }
+            });
+        }
+
+        $(document).ready(function () {
+            var roles = []; // Variable to store the roles data
+            var currentPage = 1; // Variable to track the current page
+
+            // Load roles table and handle pagination
+            function loadRolesTable(searchTerm = '') {
+                $.ajax({
+                    url: '/roles/',
+                    type: 'GET',
+                    success: function (response) {
+                        // Handle success response
+                        roles = response;
+                        var sortRole = sortRoleById(roles);
+                        var filteredRoles = filterRoles(sortRole,searchTerm);
+                        renderTable(filteredRoles);
+                        renderPagination(filteredRoles);
+
+                    },
+                    error: function (xhr,textStatus,errorThrown) {
+                        // Handle error response
+                        console.log(xhr.responseText);
+                    }
+                });
+            }
+
+            // Sort floors by id in reverse order
+            function sortRoleById(roles) {
+                return roles.sort(function (a,b) {
+                    return b.id - a.id;
+                });
+            }
+
+            // Handle search input
+            $('#searchInput').on('input',function () {
+                var searchTerm = $(this).val();
+                handleSearchInput(searchTerm);
+            });
+
+            // Filter roles based on search term
+            function filterRoles(roles,searchTerm) {
+                if (searchTerm === '') {
+                    return roles;
+                } else {
+                    searchTerm = searchTerm.toLowerCase();
+                    return roles.filter(function (role) {
+                        var roleId = role.id.toString().toLowerCase();
+                        var roleName = role.name.toLowerCase();
+                        return roleId.includes(searchTerm) || roleName.includes(searchTerm);
+                    });
+                }
+            }
+
+            // Handle search input
+            function handleSearchInput(searchTerm) {
+                var filteredRoles = filterRoles(roles,searchTerm);
+                renderTable(filteredRoles);
+                renderPagination(filteredRoles);
+            }
+
+            // Render the table with filtered roles
+            function renderTable(filteredRoles) {
+                var tableBody = $('#rolesTableBody');
+                tableBody.empty();
+
+                var pageSize = 10;
+                var startIndex = (currentPage - 1) * pageSize;
+                var endIndex = startIndex + pageSize;
+                var paginatedRoles = filteredRoles.slice(startIndex,endIndex);
+
+                paginatedRoles.forEach(function (role) {
+                    // Generate table rows
+                    var row = '<tr style="text-align: center;font-size: 14px;">';
+                    // row += '<td>' + role.id + '</td>';
+                    row += '<td>' + role.name + '</td>';
+                    row += '<td>';
+                    row += '<label class="toggle-switch toggle-switch-large">';
+                    row += '<input type="checkbox" class="toggle-input" data-element-id="' + role.id + '" ' + (role.is_active ? 'checked' : '') + ' onchange="toggleElementActive(' + role.id + ', this.checked)">';
+                    row += '<span class="toggle-slider"></span>';
+                    row += '</label>';
+                    row += '</td>';
+
+                    row += '<td style="text-align: center;font-size: 14px;">';
+                    row += '<button type="button" id="editButton' + role.id + '" onclick="editRole(' + role.id + ')" class="btn btn-outline-success btn-sm">Edit</button>';
+                    row += '<button onclick="deleteRole(' + role.id + ')" class="btn btn-outline-danger btn-sm" style="margin-left: 5px;">Delete</button>';
+                    row += '</td>';
+
+                    row += '</tr>';
+
+                    tableBody.append(row);
+                });
+
+            }
+
+            // Render the pagination
+            function renderPagination(filteredRoles) {
+                var paginationContainer = $('#pagination');
+                paginationContainer.empty();
+
+                var pageSize = 10;
+                var pageCount = Math.ceil(filteredRoles.length / pageSize);
+
+                var pagination = $('<div class="pagination"></div>');
+
+                for (var i = 1; i <= pageCount; i++) {
+                    var pageLink = $('<a href="#" class="page-link">' + i + '</a>');
+                    pageLink.data('page',i);
+                    pageLink.on('click',function (e) {
+                        e.preventDefault();
+                        // Handle pagination click event
+                        var page = $(this).data('page');
+                        currentPage = page;
+                        renderTable(filteredRoles);
+                    });
+
+                    pagination.append(pageLink);
+                }
+
+                paginationContainer.append(pagination);
+            }
+
+            // Load roles table on page load
+            loadRolesTable();
+        });
+
+    </script>
+
+    <script>
+        function editRole(roleId) {
+            var urlParams = new URLSearchParams(window.location.search);
+            var accessToken = urlParams.get('response');
+
+            var url = 'role_update.html?id=' + roleId + '&response=' + encodeURIComponent(accessToken);
+            window.location.href = url;
+        }
+
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            var urlParams = new URLSearchParams(window.location.search);
+            var accessToken = urlParams.get("response");
+            console.log('accessToken current user:',accessToken);
+
+            // Fetch current user
+            $.ajax({
+                url: '/users/me',
+                type: 'GET',
+                headers: {
+                    'Authorization': 'Bearer ' + accessToken
+                },
+                success: function (response) {
+                    console.log('userName:',response.first_name + " " + response.last_name);
+                    $('#username').text(response.first_name + " " + response.last_name);
+                },
+                error: function (error) {
+                    console.log('Error retrieving current user:',error);
+                }
+            });
+
+            //accessToken for dashboard
+            var dashGetLink = document.getElementById('index-get-link');
+            dashGetLink.href = "index.html?response=" + encodeURIComponent(accessToken);
+            console.log('Index value:  ',dashGetLink.href)
+
+            //accessToken for floor table
+            var floorGetLink = document.getElementById('floor-get-link');
+            floorGetLink.href = "floor_get.html?response=" + encodeURIComponent(accessToken);
+            console.log('Index value :  ',floorGetLink.href);
+
+            //accessToken for booking table
+            var bookingGetLink = document.getElementById('booking-get-link');
+            bookingGetLink.href = "booking_get.html?response=" + encodeURIComponent(accessToken);
+            console.log('Index value:   ',bookingGetLink.href);
+
+            //accessToken for meeting room table
+            var meetingGetLink = document.getElementById('meeting-get-link');
+            meetingGetLink.href = "room_get.html?response=" + encodeURIComponent(accessToken);
+            console.log('Index value:  ',meetingGetLink.href);
+
+            //accessToken for user table
+            var userGetLink = document.getElementById('user-get-link');
+            userGetLink.href = "user_get.html?response=" + encodeURIComponent(accessToken);
+            console.log('Index value:  ',userGetLink.href);
+
+            //accessToken for role table
+            var roleGetLink = document.getElementById('role-get-link');
+            roleGetLink.href = "role_get.html?response=" + encodeURIComponent(accessToken);
+            console.log('Index value:  ',roleGetLink.href)
+
+            //accessToken for role_post
+            var rolepostGetLink = document.getElementById('rolepost-get-link');
+            rolepostGetLink.href = "role_post.html?response=" + encodeURIComponent(accessToken);
+            console.log('Index value:  ',rolepostGetLink.href);
+        });
+    </script>
+
+    <script>
+        document.getElementById('logoutBtn').addEventListener('click',function (event) {
+            event.preventDefault(); // Prevent the default link behavior
+
+            // Perform logout actions here
+            logoutUser();
+        });
+
+        function logoutUser() {
+            var urlParams = new URLSearchParams(window.location.search);
+            var accessToken = urlParams.get('response');
+
+            $.ajax({
+                url: '/users/logout',
+                type: 'POST',
+                headers: {
+                    'Authorization': 'Bearer ' + accessToken
+                },
+                success: function (response) {
+                    console.log('Logout successful');
+                    // Redirect to the login page or any other appropriate page
+
+                    // Clear browser history
+                    preventBack();
+                    window.location.href = 'Login.html';
+                },
+                error: function (xhr,textStatus,errorThrown) {
+                    console.log('Error during logout');
+                    // Redirect to the login page or any other appropriate page
+                    // window.location.href = 'login.html';
+                }
+            });
+        }
+
+        function preventBack() { window.history.forward(); }
+        setTimeout("preventBack()",0);
+        window.onunload = function () { null };
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,210 @@
+<html>
+
+<head>
+    <title>Dropdown</title>
+    <style>
+        /* Clearing floats */
+        .cf:before,
+        .cf:after {
+            content: " ";
+            display: table;
+        }
+
+        .cf:after {
+            clear: both;
+        }
+
+        .cf {
+            *zoom: 1;
+        }
+
+        /* Mini reset, no margins, paddings or bullets */
+        .menu,
+        .submenu {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        /* Main level */
+        .menu {
+            margin: 50px auto;
+            width: 200px;
+            background: transparent;
+            /* Set the menu background to transparent */
+        }
+
+        .menu>li {
+            background: #34495e;
+            position: relative;
+        }
+
+        .menu a {
+            display: block;
+            color: #fff;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-family: Arial, Helvetica;
+            font-size: 14px;
+        }
+
+        .menu li:hover {
+            background: #e74c3c;
+        }
+
+        .menu>li>a {
+            padding: 1em 2em;
+        }
+
+        /* Dropdown */
+        .submenu {
+            position: absolute;
+            width: 200px;
+            left: 100%;
+            top: 0;
+        }
+
+        .submenu li {
+            background-color: #34495e;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submenu>li>a {
+            padding: 1em 2em;
+        }
+
+        .submenu>li::after {
+            content: '';
+            position: absolute;
+            top: -125%;
+            height: 100%;
+            width: 100%;
+            box-shadow: 0 0 50px rgba(0, 0, 0, .9);
+        }
+
+        /* Odd stuff */
+        .submenu>li:nth-child(odd) {
+            transform: none;
+        }
+
+        .submenu>li:nth-child(odd)>a {
+            transform: none;
+        }
+
+        .submenu>li:nth-child(odd)::after {
+            right: -50%;
+            transform: skewX(-25deg) rotate(3deg);
+        }
+
+        /* Even stuff */
+        .submenu>li:nth-child(even) {
+            transform: none;
+        }
+
+        .submenu>li:nth-child(even)>a {
+            transform: none;
+        }
+
+        .submenu>li:nth-child(even)::after {
+            left: -50%;
+            transform: skewX(25deg) rotate(3deg);
+        }
+
+        /* Show dropdown */
+        .submenu,
+        .submenu li {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .submenu li {
+            transition: .2s ease transform;
+        }
+
+        .menu>li.open .submenu,
+        .menu>li.open .submenu li {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .menu>li.open .submenu li:nth-child(even) {
+            transform: skewX(25deg) translateX(15px);
+        }
+
+        .menu>li.open .submenu li:nth-child(odd) {
+            transform: skewX(-25deg) translateX(-15px);
+        }
+
+
+        .sidebar {
+            width: 200px;
+            background-color: #f1f1f1;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        .menu-title {
+            list-style-type: none;
+            margin-top: 10px;
+            margin-bottom: -45px;
+            font-size: 20px;
+            color: rgb(129, 129, 209);
+            opacity: 0.5;
+        }
+
+        .menu>li:not(:first-child) {
+            margin-top: 0;
+        }
+    </style>
+    <script>
+        window.addEventListener('load',function () {
+            const menuItems = document.querySelectorAll('.menu>li');
+            menuItems.forEach(function (menuItem) {
+                menuItem.addEventListener('click',function () {
+                    // Close other open submenus
+                    menuItems.forEach(function (item) {
+                        if (item !== menuItem) {
+                            item.classList.remove('open');
+                        }
+                    });
+
+                    // Toggle the "open" class
+                    menuItem.classList.toggle('open');
+                });
+            });
+        });
+    </script>
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="head">
+            <li class="menu-title">Menu</li>
+            <ul class="menu cf">
+                <li>
+                    <a href="#">Book</a>
+                    <ul class="submenu">
+                        <li><a href="#">Option 1</a></li>
+                        <li><a href="#">Option 2</a></li>
+                        <li><a href="#">Option 3</a></li>
+                        <li><a href="#">Option 4</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Create</a>
+                    <ul class="submenu">
+                        <li><a href="#">Option 1</a></li>
+                        <li><a href="#">Option 2</a></li>
+                        <li><a href="#">Option 3</a></li>
+                        <li><a href="#">Option 4</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</body>
+
+</html>

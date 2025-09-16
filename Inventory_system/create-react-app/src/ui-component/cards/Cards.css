@@ -1,0 +1,29 @@
+.css-1dgaazi-MuiGrid-root {
+    background-color: #ede7f6;
+}
+
+
+
+.auth-footer {
+    padding: 10px;
+    background-color: white;
+    
+    border-top: 1px solid #e0e0e0;
+
+  
+   
+}
+
+.auth-footer .MuiTypography-subtitle2 {
+    color: black;
+   
+}
+
+.auth-footer .MuiTypography-subtitle2:hover {
+    text-decoration: underline;
+}
+
+.foot {
+    font-size: 12px;
+    font-weight: bold;
+}

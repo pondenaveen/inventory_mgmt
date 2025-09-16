@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>Booking | Smartdigi - Admin & Dashboard Template</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+  <meta content="Themesdesign" name="author" />
+  <!-- App favicon -->
+  <link rel="shortcut icon" href="assets/images/logo 1.png">
+
+  <!-- Bootstrap Css -->
+  <link href="assets/css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+  <!-- Icons Css -->
+  <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+  <!-- App Css-->
+  <link href="assets/css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
+
+  <link rel="stylesheet" href="path/to/jquery.timepicker.min.css">
+
+  <link href="assets/css/index3.css" rel="stylesheet" type="text/css" />
+
+  <style>
+    body {
+      background: linear-gradient(to right, rgb(252, 74, 26), rgb(247, 183, 51));
+      /* Replace with your desired background color */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h3 {
+      text-align: center;
+      font-size: 100px;
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 50px;
+      opacity: 0;
+      /* Set initial opacity to 0 */
+      animation: fadeIn 1s ease forwards;
+      /* Apply fade-in animation */
+    }
+
+    /* Define fade-in animation */
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+        /* Optional: Add a vertical translation */
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .button-container {
+      display: flex;
+      justify-content: flex-end;
+      margin-right: 20px;
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+
+    }
+
+    .button-container button {
+      padding: 10px 20px;
+      font-size: 22px;
+      background-color: orangered;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .button-container button span {
+      animation: blinkAnimation 1s infinite alternate;
+    }
+
+    /* Keyframe animation */
+    @keyframes blinkAnimation {
+      0% {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    #current-time {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      text-align: left;
+      font-size: 22px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .popup-container {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .popup-content {
+      background-color: white;
+      width: 80%;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      border-radius: 5px;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border: 3px solid orange;
+    }
+
+    .close-button {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close-button:hover {
+      color: black;
+    }
+
+    .form-row {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      font-weight: bold;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    .form-control:focus {
+      border-color: orange;
+      box-shadow: 0 0 5px orange;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .submit-button {
+      font-size: 17px;
+      font-weight: bold;
+      margin-top: 13px;
+      background-color: orangered;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+
+    .submit-button:hover {
+      background-color: darkorange;
+    }
+
+    .submit-button:focus {
+      outline: none;
+    }
+
+    .form-control-lg {
+      font-size: 17px;
+      height: auto;
+      padding: 15px;
+    }
+
+    .alert-box {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: #fff;
+      border-radius: 5px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      z-index: 9999;
+    }
+
+    .alert-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+      text-align: left;
+    }
+
+
+    .alert-text {
+      font-weight: bold;
+      font-size: 24px;
+      margin-bottom: 7px;
+      /* Reduce the margin-bottom value */
+      text-align: left;
+    }
+
+
+    .alert-success {
+      color: black;
+      background-color: white;
+      border-color: green;
+      border-radius: 4px;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .alert-error {
+      color: black;
+      background-color: white;
+      border-color: red;
+      border-radius: 4px;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .alert-button {
+      padding: 12px 20px;
+      background-color: #007bff;
+      font-size: 18px;
+      width: 100%;
+      border: none;
+      color: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .alert-button:hover {
+      background-color: #0056b3;
+    }
+
+    .alert-text label {
+      margin-bottom: 1px;
+      /* Adjust the margin as needed */
+    }
+
+    .alert-text input[type="text"] {
+      border: none;
+      border-radius: 0;
+      outline: none;
+      background-color: transparent;
+      padding: 0;
+      font-size: 32px;
+      border-bottom: 1px solid lightgrey;
+      text-align: left;
+      margin: 0;
+      /* Remove the default margin */
+    }
+
+    .alert-text input[type="text"]:focus {
+      outline: none;
+      border-bottom: 1px solid #000;
+    }
+
+    .custom-height {
+      height: 50px;
+    }
+  </style>
+
+</head>
+
+<body>
+  <h3>Book Your Meeting Room</h3>
+  <div class="button-container">
+    <button onclick="showForm()"><span style="color: white;">Book here</span></button>
+  </div>
+
+  <div id="popup-container" class="popup-container">
+    <div class="popup-content" style="background-color: white;">
+      <span class="close-button" onclick="closeForm()">&times;</span>
+      <h2><b>Meeting Room Details</b></h2>
+      <form id="createForm">
+        <div class="form-row">
+          <div class="col">
+            <label for="user_id" class="form-label form-label-lg">User Name</label>
+            <select class="form-control form-control-sm" id="user_id" name="user_id" required></select>
+          </div>
+
+          <div class="col">
+            <label for="meeting_room_id" class="form-label form-label-lg">Meeting Room Name</label>
+            <div class="d-flex align-items-center">
+              <select class="form-control form-control-sm mr-2 custom-height" id="meeting_room_id"
+                name="meeting_room_id" required></select>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="form-row">
+          <div class="col">
+            <div class="d-flex flex-column align-items-start" style="margin-bottom: 10px;">
+              <label for="duration" class="form-label">Duration</label>
+              <div class="btn-group" role="group" style="gap: 3px;width: 100%;height: 50px;">
+                <button class="btn btn-info" type="button" onclick="calculateEndTimeWithButton(1)">1 hour</button>
+                <button class="btn btn-info" type="button" onclick="calculateEndTimeWithButton(3)">3 hours</button>
+                <button class="btn btn-info" type="button" onclick="calculateEndTimeWithButton(5)">5 hours</button>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="row mb-3">
+              <div class="col-sm-6">
+                <label for="start_time" class="form-label">Start Time</label>
+                <input type="datetime-local" class="form-control form-control-sm" id="start_time" name="start_time"
+                  readonly>
+              </div>
+              <div class="col-sm-6">
+                <label for="end_time" class="form-label">End Time</label>
+                <input type="datetime-local" class="form-control form-control-sm" id="end_time" name="end_time"
+                  readonly>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <button class="btn btn-lg submit-button" type="submit" onclick="displayBooking()">Book now</button>
+        </div>
+      </form>
+      <div id="bookingCardContainer"></div>
+    </div>
+  </div>
+
+  <div id="popupForm" class="alert-box">
+    <div class="alert-content">
+      <div id="formFields" class="alert-text">
+        <strong style="font-size: 24px;">Booking Details:</strong><br>
+        <label for="username">Username:</label><br>
+        <input type="text" id="username" readonly><br>
+        <label for="meetingRoomName">Meeting Room Name:</label><br>
+        <input type="text" id="meetingRoomName" readonly><br>
+        <label for="startTime">Start Time:</label><br>
+        <input type="text" id="startTime" readonly><br>
+        <label for="endTime">End Time:</label><br>
+        <input type="text" id="endTime" readonly><br>
+      </div>
+      <div class="alert-button-container" style="width: 100%; display: flex; justify-content: space-between;">
+        <button id="cancelButton" class="alert-button" style="width: 45%;">Cancel</button>
+        <button id="bookButton" class="alert-button" type="submit" style="width: 53%;">Book</button>
+        <button id="closeButton" class="alert-button" style="width: 100%;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-lg-start" id="current-time"></div>
+
+  <!-- JAVASCRIPT -->
+  <script src="assets/libs/jquery/jquery.min.js"></script>
+  <script src="assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/libs/metismenu/metisMenu.min.js"></script>
+  <script src="assets/libs/simplebar/simplebar.min.js"></script>
+  <script src="assets/libs/node-waves/waves.min.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="path/to/jquery.min.js"></script>
+  <script src="path/to/jquery.timepicker.min.js"></script>
+  <!-- <script src="assets/js/pages/index3.js"></script> -->
+
+  <script>
+    function calculateEndTimeWithButton(duration) {
+      const startTimeInput = document.getElementById('start_time');
+      const endTimeInput = document.getElementById('end_time');
+
+      const startTime = new Date(startTimeInput.value);
+      const durationHours = parseInt(duration);
+
+      if (!isNaN(startTime.getTime()) && !isNaN(durationHours)) {
+        const endTime = new Date(startTime.getTime() + durationHours * 60 * 60 * 1000);
+        endTimeInput.value = formatDateTime(endTime);
+      } else {
+        endTimeInput.value = '';
+      }
+    }
+
+    function formatDateTime(dateTime) {
+      const year = dateTime.getFullYear();
+      const month = padZero(dateTime.getMonth() + 1);
+      const day = padZero(dateTime.getDate());
+      const hours = padZero(dateTime.getHours());
+      const minutes = padZero(dateTime.getMinutes());
+      return `${year}-${month}-${day}T${hours}:${minutes}`;
+    }
+
+    function padZero(number) {
+      return number < 10 ? '0' + number : number;
+    }
+  </script>
+
+  <script>
+    function updateTime() {
+      const currentTimeElement = document.getElementById('current-time');
+      const currentDate = new Date();
+      const timeOptions = { hour: 'numeric',minute: 'numeric',second: 'numeric' };
+      const formattedTime = currentDate.toLocaleTimeString(undefined,timeOptions);
+      const formattedDate = currentDate.toLocaleDateString();
+
+      currentTimeElement.textContent = 'Time: ' + formattedTime + ' ' + formattedDate;
+    }
+
+    // Update the time every second
+    setInterval(updateTime,1000);
+
+    // Initial update
+    updateTime();
+  </script>
+
+  <script>
+    // Function to get the current time in the format required for the input field
+    function getCurrentTime() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2,'0');
+      const day = String(now.getDate()).padStart(2,'0');
+      const hours = String(now.getHours()).padStart(2,'0');
+      const minutes = String(now.getMinutes()).padStart(2,'0');
+      const currentTime = `${year}-${month}-${day}T${hours}:${minutes}`;
+      return currentTime;
+    }
+
+    // Set the value of the "Start Time" field to the current time when the form is shown
+    function showForm() {
+      const startTimeInput = document.getElementById('start_time');
+      startTimeInput.value = getCurrentTime();
+      document.getElementById('popup-container').style.display = 'flex';
+    }
+
+    // Function to close the form
+    function closeForm() {
+      document.getElementById('popup-container').style.display = 'none';
+    }
+
+    // Function to handle form submission
+    document.getElementById('createForm').addEventListener('submit',function (event) {
+      event.preventDefault(); // Prevent form from submitting and refreshing the page
+
+
+      closeForm(); // Close the form
+    });
+  </script>
+
+  <script>
+    $(document).ready(function () {
+      // Fetch users and populate dropdown
+      function fetchUsers() {
+        $.ajax({
+          url: '/users/',
+          type: 'GET',
+          success: function (response) {
+            // Handle success response
+            var users = response;
+            populateUserDropdown(users);
+          },
+          error: function (xhr,textStatus,errorThrown) {
+            // Handle error response
+            console.log(xhr.responseText);
+          }
+        });
+      }
+
+      // Populate user dropdown
+      function populateUserDropdown(users) {
+        var userDropdown = $('#user_id');
+        userDropdown.empty();
+
+        users.forEach(function (user) {
+          var option = $('<option></option>');
+          option.val(user.id);
+          option.text(user.first_name + " " + user.last_name);
+          userDropdown.append(option);
+        });
+      }
+
+      // Load users and populate dropdown on page load
+      fetchUsers();
+    });
+
+  </script>
+
+  <script>
+    $(document).ready(function () {
+      // Fetch meeting rooms and populate dropdown
+      function fetchMeetingRooms() {
+        $.ajax({
+          url: '/meeting_rooms/',
+          type: 'GET',
+          success: function (response) {
+            // Handle success response
+            var meetingRooms = response;
+            populateMeetingRoomDropdown(meetingRooms);
+          },
+          error: function (xhr,textStatus,errorThrown) {
+            // Handle error response
+            console.log(xhr.responseText);
+          }
+        });
+      }
+
+      // Populate meeting room dropdown
+      function populateMeetingRoomDropdown(meetingRooms) {
+        var meetingRoomDropdown = $('#meeting_room_id');
+        meetingRoomDropdown.empty();
+
+        meetingRooms.forEach(function (meetingRoom) {
+          var option = $('<option></option>');
+          option.val(meetingRoom.id);
+          option.text(meetingRoom.name);
+          meetingRoomDropdown.append(option);
+        });
+      }
+
+      // Load meeting rooms and populate dropdown on page load
+      fetchMeetingRooms();
+    });
+
+  </script>
+  <script>
+    function showPopupForm(message,isSuccess,showBookButton) {
+      var popupForm = document.getElementById('popupForm');
+      var formFields = document.getElementById('formFields');
+      var closeButton = document.getElementById('closeButton');
+      var cancelButton = document.getElementById('cancelButton');
+      var bookButton = document.getElementById('bookButton');
+
+      if (isSuccess) {
+        formFields.classList.add('alert-success');
+        closeButton.style.display = 'block'; // Show close button for success
+        cancelButton.style.display = 'none'; // Hide cancel button for success
+        bookButton.style.display = 'none'; // Hide book button for success
+      } else {
+        formFields.classList.add('alert-error');
+        closeButton.style.display = 'none'; // Hide close button for error
+        cancelButton.style.display = 'block'; // Show cancel button for error
+        bookButton.style.display = showBookButton ? 'block' : 'none'; // Show book button based on showBookButton parameter
+      }
+
+      // Set the message within the form fields
+      formFields.innerHTML = message;
+
+      popupForm.style.display = 'flex';
+
+      // Close the form when Close button is clicked
+      closeButton.onclick = function () {
+        popupForm.style.display = 'none';
+        formFields.classList.remove('alert-success');
+        formFields.classList.remove('alert-error');
+      };
+
+      // Close the form when Cancel button is clicked
+      cancelButton.onclick = function () {
+        popupForm.style.display = 'none';
+        formFields.classList.remove('alert-success');
+        formFields.classList.remove('alert-error');
+      };
+
+      bookButton.onclick = function () {
+        showForm();
+        popupForm.style.display = 'none'; // Close the popup form
+      };
+    }
+
+
+    $(document).ready(function () {
+      // Create booking form submission
+      $('#createForm').submit(function (event) {
+        event.preventDefault();
+        createBooking();
+      });
+
+      function createBooking() {
+        var bookingData = {
+          user_id: $('#user_id').val(),
+          meeting_room_id: $('#meeting_room_id').val(),
+          start_time: $('#start_time').val(),
+          end_time: $('#end_time').val(),
+          notes: $('#notes').val(),
+          status: $('#status').val(),
+        };
+
+        $.ajax({
+          url: '/bookings/',
+          type: 'POST',
+          data: JSON.stringify(bookingData),
+          contentType: 'application/json',
+          success: function (response) {
+            var details =
+              "<strong style='color: Orange; font-size: 28px;'>Booking Details</strong><br>" +
+              "<label for='username'>Username:</label><br>" +
+              "<input type='text' id='username' value='" +
+              $('#user_id option:selected').text() +
+              "' readonly><br>" +
+              "<label for='meetingRoomName'>Meeting Room Name:</label><br>" +
+              "<input type='text' id='meetingRoomName' value='" +
+              $('#meeting_room_id option:selected').text() +
+              "' readonly><br>" +
+              "<label for='startTime'>Start Time:</label><br>" +
+              "<input type='text' id='startTime' value='" +
+              bookingData.start_time +
+              "' readonly><br>" +
+              "<label for='endTime'>End Time:</label><br>" +
+              "<input type='text' id='endTime' value='" +
+              bookingData.end_time +
+              "' readonly><br>" +
+              "<br><strong style='color: green;'>Your Meeting Room has been Booked.</strong>";
+
+            showPopupForm(details,true,false);
+
+            $('#createForm')[0].reset();
+
+            // Redirect to the table page
+            // window.location.href = 'booking_get.html';
+          },
+          error: function (error) {
+            var errorMessage = 'Error creating Booking';
+            var details =
+              "<strong style='color: Orange; font-size: 28px;'>Booking Details</strong><br>" +
+              "<label for='username'>Username:</label><br>" +
+              "<input type='text' id='username' value='" +
+              $('#user_id option:selected').text() +
+              "' readonly><br>" +
+              "<label for='meetingRoomName'>Meeting Room Name:</label><br>" +
+              "<input type='text' id='meetingRoomName' value='" +
+              $('#meeting_room_id option:selected').text() +
+              "' readonly><br>" +
+              "<label for='startTime'>Start Time:</label><br>" +
+              "<input type='text' id='startTime' value='" +
+              bookingData.start_time +
+              "' readonly><br>" +
+              "<label for='endTime'>End Time:</label><br>" +
+              "<input type='text' id='endTime' value='" +
+              bookingData.end_time +
+              "' readonly><br>" +
+              "<br><strong style='color: red;'>This Meeting Room is Not Available<br>Between " +
+              formatTime(bookingData.start_time) + " and " + formatTime(bookingData.end_time) + ".</strong>";
+
+            showPopupForm(details,false,true);
+
+            console.log(error);
+          },
+        });
+      }
+    });
+
+    function formatTime(time) {
+      var formattedTime = new Date(time).toLocaleString('en-US',{
+        hour: 'numeric',
+        minute: 'numeric',
+        hour12: true
+      });
+
+      return formattedTime;
+    }
+
+  </script>
+
+
+</body>
+
+</html>

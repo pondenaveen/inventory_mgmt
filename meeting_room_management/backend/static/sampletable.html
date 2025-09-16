@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CRUD Operations</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h1>CRUD Operations</h1>
+
+    <!-- Create/Update Form -->
+    <form id="myForm" method="POST" action="/bookings/">
+        <input type="hidden" id="bookingId">
+        <div>
+            <label for="userId">User ID:</label>
+            <input type="text" id="userId" name="userId">
+        </div>
+        <div>
+            <label for="roomId">Room ID:</label>
+            <input type="text" id="roomId" name="roomId">
+        </div>
+        <div>
+            <label for="startTime">Start Time:</label>
+            <input type="text" id="startTime" name="startTime">
+        </div>
+        <div>
+            <label for="endTime">End Time:</label>
+            <input type="text" id="endTime" name="endTime">
+        </div>
+        <div>
+            <label for="notes">Notes:</label>
+            <textarea id="notes" name="notes"></textarea>
+        </div>
+        <button type="submit">Save</button>
+    </form>
+
+    <!-- Display Bookings -->
+    <h2>Bookings</h2>
+    <table id="bookingTable" border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>User ID</th>
+                <th>Room ID</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Notes</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="bookingTableBody"></tbody>
+    </table>
+
+    <script>
+        // Load bookings on page load
+        $(document).ready(function() {
+            loadBookings();
+        });
+
+        // Load all bookings
+        function loadBookings() {
+            $.ajax({
+                url: '/bookings/',
+                type: 'GET',
+                success: function(response) {
+                    displayBookings(response);
+                },
+                error: function(error) {
+                    console.log(error);
+                }
+            });
+        }
+
+        // Display bookings in the table
+        function displayBookings(bookings) {
+            var tableBody = $('#bookingTableBody');
+            tableBody.empty();
+
+            for (var i = 0; i < bookings.length; i++) {
+                var booking = bookings[i];
+                var row = $('<tr>');
+
+                row.append($('<td>').text(booking.id));
+                row.append($('<td>').text(booking.userId));
+                row.append($('<td>').text(booking.roomId));
+                row.append($('<td>').text(booking.startTime));
+                row.append($('<td>').text(booking.endTime));
+                row.append($('<td>').text(booking.notes));
+
+                var actions = $('<td>');
+                actions.append('<button onclick="editBooking(' + booking.id + ')">Edit</button>');
+                actions.append('<button onclick="deleteBooking(' + booking.id + ')">Delete</button>');
+
+                row.append(actions);
+                tableBody.append(row);
+            }
+        }
+
+        // Create or update booking
+        $('#myForm').submit(function(event) {
+            event.preventDefault();
+            var bookingId = $('#bookingId').val();
+            var method = bookingId ? 'PUT' : 'POST';
+            var url = '/bookings/' + (bookingId ? bookingId : '');
+
+            $.ajax({
+                url: url,
+                type: method,
+                data: $(this).serialize(),
+                success: function(response) {
+                    loadBookings();
+                    clearForm();
+                },
+                error: function(error) {
+                    console.log(error);
+                }
+            });
+        });
+
+        // Edit booking
+        function editBooking(bookingId) {
+            $.ajax({
+                url: '/bookings/' + bookingId,
+                type: 'GET',
+                success: function(response) {
+                    fillForm(response);
+                },
+                error: function(error) {
+                    console.log(error);
+                }
+            });
+        }
+
+        // Delete booking
+        function deleteBooking(bookingId) {
+            $.ajax({
+                url: '/bookings/' + bookingId,
+                type: 'DELETE',
+                success: function(response) {
+                    loadBookings();
+                },
+                error: function(error) {
+                    console.log(error);
+                }
+            });
+        }
+
+        // Clear the form
+        function clearForm() {
+            $('#bookingId').val('');
+            $('#userId').val('');
+            $('#roomId').val('');
+            $('#startTime').val('');
+            $('#endTime').val('');
+            $('#notes').val('');
+        }
+
+        // Fill the form with booking data
+        function fillForm(booking) {
+            $('#bookingId').val(booking.id);
+            $('#userId').val(booking.userId);
+            $('#roomId').val(booking.roomId);
+            $('#startTime').val(booking.startTime);
+            $('#endTime').val(booking.endTime);
+            $('#notes').val(booking.notes);
+        }
+    </script>
+</body>
+</html>
